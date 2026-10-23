@@ -6,15 +6,16 @@
         <div class="footer-brand-header">
           <a
             href="#home"
+            (click)="navigateTo('home', $event)"
             class="brand"
             aria-label="Infynex Solution Home"
           >
             <img src="assets/White.png" alt="Infynex Solution Logo" class="footer-logo" />
           </a>
-          <button 
-            type="button" 
-            class="back-to-top-btn" 
-            (click)="scrollToTop()" 
+          <button
+            type="button"
+            class="back-to-top-btn"
+            (click)="scrollToTop()"
             aria-label="Scroll back to top"
             title="Scroll back to top"
           >
@@ -41,12 +42,36 @@
           <span>Quick Links</span>
         </div>
         <ul class="foot-nav-list">
-          <li><a href="#home"><span class="nav-arrow" aria-hidden="true">›</span><span>Home</span></a></li>
-          <li><a href="#services"><span class="nav-arrow" aria-hidden="true">›</span><span>Services</span></a></li>
-          <li><a href="#portfolio"><span class="nav-arrow" aria-hidden="true">›</span><span>Portfolio</span></a></li>
-          <li><a href="#about"><span class="nav-arrow" aria-hidden="true">›</span><span>About Us</span></a></li>
-          <li><a href="#contact"><span class="nav-arrow" aria-hidden="true">›</span><span>Contact Us</span></a></li>
-          <li><a href="#blog"><span class="nav-arrow" aria-hidden="true">›</span><span>Blog</span></a></li>
+          <li>
+            <a href="#home" (click)="navigateTo('home', $event)"
+              ><span class="nav-arrow" aria-hidden="true">›</span><span>Home</span></a
+            >
+          </li>
+          <li>
+            <a href="#services" (click)="navigateTo('services', $event)"
+              ><span class="nav-arrow" aria-hidden="true">›</span><span>Services</span></a
+            >
+          </li>
+          <li>
+            <a href="#portfolio" (click)="navigateTo('portfolio', $event)"
+              ><span class="nav-arrow" aria-hidden="true">›</span><span>Portfolio</span></a
+            >
+          </li>
+          <li>
+            <a href="#about" (click)="navigateTo('about', $event)"
+              ><span class="nav-arrow" aria-hidden="true">›</span><span>About Us</span></a
+            >
+          </li>
+          <li>
+            <a href="#contact" (click)="navigateTo('contact', $event)"
+              ><span class="nav-arrow" aria-hidden="true">›</span><span>Contact Us</span></a
+            >
+          </li>
+          <li>
+            <a href="#blog" (click)="navigateTo('blog', $event)"
+              ><span class="nav-arrow" aria-hidden="true">›</span><span>Blog</span></a
+            >
+          </li>
         </ul>
       </nav>
 
@@ -57,9 +82,9 @@
           <span>Contact Info</span>
         </div>
         <div class="contact-card-list">
-          <a 
-            href="tel:+919824253581" 
-            class="foot-contact-item" 
+          <a
+            href="tel:+919824253581"
+            class="foot-contact-item"
             aria-label="Call Infynex Solution at +91 9824253581"
           >
             <div class="foot-contact-icon">
@@ -72,9 +97,9 @@
             <span class="contact-action-hint" aria-hidden="true">Call ↗</span>
           </a>
 
-          <a 
-            href="mailto:dhavalnandavana@gmail.com" 
-            class="foot-contact-item" 
+          <a
+            href="mailto:dhavalnandavana@gmail.com"
+            class="foot-contact-item"
             aria-label="Email Infynex Solution at dhavalnandavana@gmail.com"
           >
             <div class="foot-contact-icon">
@@ -87,11 +112,11 @@
             <span class="contact-action-hint" aria-hidden="true">Mail ↗</span>
           </a>
 
-          <a 
-            href="https://maps.google.com/?q=Ahmedabad,+Gujarat,+India" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="foot-contact-item" 
+          <a
+            href="https://maps.google.com/?q=Ahmedabad,+Gujarat,+India"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="foot-contact-item"
             aria-label="View Infynex Solution office in Ahmedabad, Gujarat, India on Google Maps"
           >
             <div class="foot-contact-icon">
@@ -220,9 +245,13 @@
         <span>&copy; {{ currentYear }} Infynex Solution. All Rights Reserved.</span>
       </div>
       <div class="legal-links">
-        <button type="button" (click)="openModal('privacy')" class="legal-pill-btn">Privacy Policy</button>
+        <button type="button" (click)="openModal('privacy')" class="legal-pill-btn">
+          Privacy Policy
+        </button>
         <span class="legal-sep" aria-hidden="true">•</span>
-        <button type="button" (click)="openModal('terms')" class="legal-pill-btn">Terms and Conditions</button>
+        <button type="button" (click)="openModal('terms')" class="legal-pill-btn">
+          Terms and Conditions
+        </button>
       </div>
       <div class="foot-tagline-wrap">
         <span class="foot-tagline">Building Your Complete Digital Ecosystem.</span>

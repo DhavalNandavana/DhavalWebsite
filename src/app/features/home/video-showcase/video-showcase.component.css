@@ -1,6 +1,6 @@
 .video-section {
   position: relative;
-  min-height: clamp(500px, 60vw, 800px);
+  min-height: clamp(380px, 45vw, 560px);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -32,7 +32,7 @@
   z-index: 2;
   text-align: center;
   max-width: clamp(500px, 65vw, 900px);
-  padding: clamp(40px, 5vw, 80px) clamp(20px, 3vw, 40px);
+  padding: clamp(28px, 3.5vw, 50px) clamp(20px, 3vw, 40px);
 }
 .video-content h2 {
   font-size: clamp(32px, 4.5vw, 64px);

@@ -2,7 +2,7 @@
   <div class="wrap">
     <div class="section-head center" appReveal>
       <div class="eyebrow" style="margin: 0 auto 18px; justify-content: center">What We Do</div>
-      <h2>Our Integrated Services: Powering Your Online Success</h2>
+      <h2>Our Integrated Services:<br>Powering Your Online Success</h2>
       <p>
         At Infynex Solution, we offer a holistic suite of services designed to create and nurture
         Your Complete Digital Ecosystem. Each service is meticulously crafted to integrate
@@ -10,7 +10,7 @@
         From initial concept to ongoing optimization, we are committed to delivering excellence.
       </p>
     </div>
-    <div class="services-grid">
+    <div class="services-grid" appReveal selector="app-service-card" [stagger]="0.08">
       @for (service of services; track service.id; let i = $index) {
         <app-service-card [service]="service" [index]="i" />
       }

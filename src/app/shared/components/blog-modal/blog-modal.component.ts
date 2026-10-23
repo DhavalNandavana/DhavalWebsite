@@ -11,7 +11,7 @@ import { Blog } from '../../../core/models/blog.model';
       <div class="modal-bg open" (click)="onBackdrop($event)">
         <div class="modal glass blog-modal">
           <div class="modal-hero" [style.background]="b.image ? 'linear-gradient(to top, rgba(6,5,12,0.9) 0%, rgba(6,5,12,0.1) 80%), url(\\'' + b.image + '\\') center/cover no-repeat' : b.gradient">
-            <button class="modal-close" (click)="close.emit()">✕</button>
+            <button class="modal-close" (click)="close.emit()" aria-label="Close article modal">✕</button>
             <div class="modal-hero-content">
               <span class="blog-badge-modal">{{ b.badge }}</span>
               <h2>{{ b.title }}</h2>

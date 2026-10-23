@@ -1,7 +1,7 @@
 .blog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(16px, 1.8vw, 32px);}
 @media (max-width:991px){.blog-grid{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:767px){.blog-grid{grid-template-columns:1fr;}}
-strong{
-  color:var(--cyan);
-  font-weight:600;
+:host strong {
+  color: var(--cyan);
+  font-weight: 600;
 }

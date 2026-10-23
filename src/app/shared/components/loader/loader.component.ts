@@ -41,15 +41,15 @@ export class LoaderComponent implements OnInit, OnDestroy {
   private removeTimer: ReturnType<typeof setTimeout> | null = null;
 
   ngOnInit(): void {
-    // At 2.7s, initiate smooth exit transition (fade out + subtle scale)
+    // Initiate smooth exit transition at 1.4s
     this.fadeOutTimer = setTimeout(() => {
       this.isFadingOut.set(true);
-    }, 2700);
+    }, 1400);
 
-    // At 3.15s, cleanly remove the splash overlay from the DOM
+    // Cleanly remove the splash overlay from the DOM at 1.8s
     this.removeTimer = setTimeout(() => {
       this.isRemoved.set(true);
-    }, 3150);
+    }, 1800);
   }
 
   ngOnDestroy(): void {

@@ -36,10 +36,10 @@
   justify-content: center;
   margin-bottom: clamp(16px, 1.8vw, 28px);
 }
-:host ::ng-deep .s-icon svg {
+.why-item .s-icon app-icon {
   width: clamp(20px, 1.6vw, 30px);
   height: clamp(20px, 1.6vw, 30px);
-  stroke: var(--cyan);
+  color: var(--cyan);
 }
 .why-item h3 {
   font-size: clamp(14.5px, 1.1vw, 20px);

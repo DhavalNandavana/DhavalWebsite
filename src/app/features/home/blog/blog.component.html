@@ -5,7 +5,7 @@
       <h2>Our Latest Insights & Industry Trends</h2>
       <p style="max-width: clamp(480px, 60vw, 860px); margin: 0 auto;">In the fast-evolving digital landscape, staying informed is key to success. Our blog is your go-to resource for expert insights, industry trends, and practical advice on building and optimizing Your<strong> Complete Digital Ecosystem. </strong>From the latest in SEO strategies and cutting-edge web development techniques to creative branding tips and effective social media marketing tactics, we share our knowledge to empower your business. Explore our articles, guides, and thought leadership pieces to gain a competitive edge.</p>
     </div>
-    <div class="blog-grid">
+    <div class="blog-grid" appReveal selector="app-blog-card" [stagger]="0.1">
       @for (blog of blogs; track blog.id) {
         <app-blog-card [blog]="blog" (readMore)="openBlog(blog)" />
       }

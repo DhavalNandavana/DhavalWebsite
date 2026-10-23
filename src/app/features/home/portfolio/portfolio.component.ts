@@ -96,19 +96,35 @@ export class PortfolioComponent implements OnInit, OnDestroy {
   private touchStartY = 0;
   private isSwiping = false;
   private readonly SWIPE_THRESHOLD = 50;
+  private isVisible = true;
+  private observer?: IntersectionObserver;
 
   ngOnInit(): void {
     this.startAutoPlay();
+    this.initVisibilityObserver();
   }
 
   ngOnDestroy(): void {
     this.stopAutoPlay();
+    this.observer?.disconnect();
+  }
+
+  private initVisibilityObserver(): void {
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
+    const el = document.getElementById('portfolio');
+    if (!el) return;
+
+    this.observer = new IntersectionObserver(([entry]) => {
+      this.isVisible = entry.isIntersecting;
+    }, { threshold: 0.1 });
+
+    this.observer.observe(el);
   }
 
   private startAutoPlay(): void {
     this.stopAutoPlay();
     this.autoPlayInterval = setInterval(() => {
-      if (!this.isHovered()) {
+      if (!this.isHovered() && this.isVisible) {
         this.next();
       }
     }, 5000);

@@ -80,7 +80,7 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     title: 'GYM Products',
     category: 'Branding',
     client: 'GYM Products',
-    description: 'Sophisticated branding for an upscale art gallery, with a minimalist identity system and premium print collateral.',
+    description: 'High-performance visual branding and dynamic packaging system tailored for elite fitness and wellness supplements.',
     tags: ['Branding', 'Print', 'Stationery'],
     height: 1,
     gradient: 'linear-gradient(135deg, #4facfe, #00f2fe)',
@@ -96,11 +96,11 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     ]
   },
   {
-    id: 5,
+    id: 6,
     title: 'Le-Bree Coffee',
     category: 'Branding',
     client: 'Le-Bree Coffee',
-    description: 'Sophisticated branding for an upscale art gallery, with a minimalist identity system and premium print collateral.',
+    description: 'Artisanal coffee packaging and brand identity crafted with rich aesthetic tones and distinctive roast profiles.',
     tags: ['Branding', 'Print', 'Stationery'],
     height: 1,
     gradient: 'linear-gradient(135deg, #4facfe, #00f2fe)',
@@ -116,12 +116,12 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       'assets/Le Brew_Coffee_Powder-09.png'
     ]
   },
-   {
-    id: 5,
+  {
+    id: 7,
     title: 'Nivora Skin Care',
     category: 'Branding',
     client: 'Nivora Skin Care',
-    description: 'Sophisticated branding for an upscale art gallery, with a minimalist identity system and premium print collateral.',
+    description: 'Clean, minimalist luxury skincare branding and eco-conscious packaging design for modern dermatological cosmetics.',
     tags: ['Branding', 'Print', 'Stationery'],
     height: 1,
     gradient: 'linear-gradient(135deg, #4facfe, #00f2fe)',
@@ -137,11 +137,11 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     ]
   },
   {
-    id: 5,
+    id: 8,
     title: 'Perfume Products',
     category: 'Branding',
     client: 'Perfume Products',
-    description: 'Sophisticated branding for an upscale art gallery, with a minimalist identity system and premium print collateral.',
+    description: 'Exquisite luxury fragrance packaging and bespoke bottle label designs radiating prestige and sensory allure.',
     tags: ['Branding', 'Print', 'Stationery'],
     height: 1,
     gradient: 'linear-gradient(135deg, #4facfe, #00f2fe)',
@@ -157,11 +157,11 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     ]
   },
   {
-    id: 6,
+    id: 9,
     title: 'Agriculture',
     category: 'Marketing',
     client: 'Agriculture',
-    description: 'Agriculture is a new business.',
+    description: 'Integrated brand identity, agro-tech digital strategy, and farm-to-table product packaging.',
     tags: ['SEO', 'Content Strategy', 'Analytics'],
     height: 2,
     gradient: 'linear-gradient(135deg, #fa709a, #fee140)',
@@ -177,11 +177,11 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     ]
   },
   {
-    id: 7,
+    id: 10,
     title: 'Zaekon Energy Drinks',
     category: 'Packaging',
     client: 'Zaekon Energy Drinks',
-    description: 'Vibrant packaging suite for a specialty coffee brand, designed to stand out on shelves with bold color blocking.',
+    description: 'Vibrant packaging suite for a specialty energy brand, designed to stand out on shelves with bold color blocking.',
     tags: ['Packaging', 'Color System', 'Mockup'],
     height: 3,
     gradient: 'linear-gradient(135deg, #a18cd1, #fbc2eb)',
@@ -197,23 +197,23 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     ]
   },
   {
-    id: 8,
+    id: 11,
     title: 'Murli Kitchen',
     category: 'Logo Design',
     client: 'Murli Kitchen',
-    description: 'Clean, futuristic logo for a technology company. Geometric mark with a custom sans-serif wordmark.',
-    tags: ['Logo', 'Tech', 'Geometric'],
+    description: 'Warm, memorable food & culinary logo design with custom typography and inviting brand identity.',
+    tags: ['Logo', 'Culinary', 'Branding'],
     height: 2,
     gradient: 'linear-gradient(135deg, #89f7fe, #66a6ff)',
     image: 'assets/my Testy tiffin 2.png'
   },
   {
-    id: 9,
+    id: 12,
     title: 'Solar Energy',
     category: 'Branding',
     client: 'Solar Energy',
-    description: 'Street food brand identity with playful illustrations, bold typography, and a vibrant color palette.',
-    tags: ['Brand Identity', 'Illustration', 'Menu'],
+    description: 'Sustainable clean energy branding with sleek modern iconography, technical brochures, and high-impact identity.',
+    tags: ['Brand Identity', 'Clean Tech', 'Collateral'],
     height: 1,
     gradient: 'linear-gradient(135deg, #fddb92, #d1fdff)',
     images: [
@@ -228,12 +228,12 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     ]
   },
   {
-    id: 10,
+    id: 13,
     title: 'Fashion',
     category: 'Marketing',
     client: 'Fashions ',
-    description: 'Integrated marketing campaign combining influencer partnerships, paid ads, and email marketing.',
-    tags: ['Digital Ads', 'Email', 'Influencer'],
+    description: 'Integrated fashion marketing campaign combining high-fashion aesthetics, digital lookbooks, and paid ads.',
+    tags: ['Digital Ads', 'Fashion', 'Lookbook'],
     height: 2,
     gradient: 'linear-gradient(135deg, #e0c3fc, #8ec5fc)',
     images: [
@@ -248,12 +248,12 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     ] 
   },
   {
-    id: 11,
+    id: 14,
     title: 'Jewellery',
     category: 'Marketing',
     client: 'Jewellery ',
-    description: 'Integrated marketing campaign combining influencer partnerships, paid ads, and email marketing.',
-    tags: ['Digital Ads', 'Email', 'Influencer'],
+    description: 'High-end fine jewellery marketing and visual branding with opulent art direction and targeted luxury campaigns.',
+    tags: ['Luxury', 'Digital Ads', 'Campaign'],
     height: 2,
     gradient: 'linear-gradient(135deg, #e0c3fc, #8ec5fc)',
     images: [

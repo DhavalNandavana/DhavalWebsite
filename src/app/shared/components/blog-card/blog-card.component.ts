@@ -8,7 +8,10 @@ import { Blog } from '../../../core/models/blog.model';
   styleUrl: './blog-card.component.css',
   template: `
     <article class="blog-card glass">
-      <div class="blog-thumb" [style.background]="blog().image ? 'url(\\'' + blog().image + '\\') center/cover no-repeat' : blog().gradient">
+      <div class="blog-thumb" [style.background]="blog().image ? 'var(--ink-2)' : blog().gradient">
+        @if (blog().image) {
+          <img [src]="blog().image" [alt]="blog().title" class="blog-thumb-img" loading="lazy" />
+        }
         <span class="blog-badge">{{ blog().badge }}</span>
       </div>
       <div class="blog-body">
@@ -16,9 +19,10 @@ import { Blog } from '../../../core/models/blog.model';
         @if (blog().excerpt) {
           <p class="blog-excerpt">{{ blog().excerpt }}</p>
         }
-        <span class="blog-read" (click)="readMore.emit()" style="cursor: pointer;">Read Full Article
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </span>
+        <button type="button" class="blog-read" (click)="readMore.emit()" aria-label="Read full article">
+          <span>Read Full Article</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
       </div>
     </article>
   `

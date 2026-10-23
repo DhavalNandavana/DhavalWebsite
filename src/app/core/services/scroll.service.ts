@@ -5,11 +5,12 @@ export class ScrollService {
   readonly isScrolled = signal(false);
 
   private bound = false;
+  private readonly scrollHandler = () => this.onScroll();
 
   init(): void {
     if (this.bound) return;
     this.bound = true;
-    window.addEventListener('scroll', this.onScroll.bind(this), { passive: true });
+    window.addEventListener('scroll', this.scrollHandler, { passive: true });
     this.onScroll();
   }
 
@@ -20,12 +21,22 @@ export class ScrollService {
   scrollTo(id: string): void {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const header = document.getElementById('site-header') || document.querySelector('header');
+      const headerOffset = header?.offsetHeight ?? 72;
+      const elementPosition = el.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: Math.max(0, offsetPosition),
+        behavior: 'smooth'
+      });
     }
   }
 
   destroy(): void {
-    window.removeEventListener('scroll', this.onScroll.bind(this));
-    this.bound = false;
+    if (this.bound) {
+      window.removeEventListener('scroll', this.scrollHandler);
+      this.bound = false;
+    }
   }
 }

@@ -1,8 +1,10 @@
-<section class="video-section" appReveal>
+<section class="video-section" appReveal #sectionRef>
   <!-- Background Video -->
   <div class="video-background-wrapper">
-    <video autoplay muted loop playsinline aria-hidden="true" [muted]="true">
-      <source src="/assets/Video%20Shows%20Skills.mp4" type="video/mp4">
+    <video #videoRef autoplay muted loop playsinline aria-hidden="true" [muted]="true" preload="none">
+      @if (videoSrc(); as src) {
+        <source [src]="src" type="video/mp4">
+      }
     </video>
   </div>
   
@@ -13,8 +15,8 @@
     <h2>See How We Transform Brands Through Creative Design</h2>
     <p class="video-desc">Discover how Infynex Solution helps businesses build powerful digital ecosystems through innovative branding, website development, creative design, SEO, and digital marketing. Watch our featured video to explore our process, successful projects, and the impact of our digital solutions.</p>
     <div class="video-actions">
-      <a href="#contact" class="btn btn-primary" appMagnetic>Start Your Project</a>
-      <a href="#portfolio" class="btn btn-ghost" appMagnetic>Explore Our Portfolio</a>
+      <a href="#contact" (click)="scrollTo('contact', $event)" class="btn btn-primary" appMagnetic>Start Your Project</a>
+      <a href="#portfolio" (click)="scrollTo('portfolio', $event)" class="btn btn-ghost" appMagnetic>Explore Our Portfolio</a>
     </div>
   </div>
 </section>

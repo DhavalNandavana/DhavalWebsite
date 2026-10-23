@@ -1,14 +1,16 @@
 <section class="section" id="testimonials" style="background:var(--ink-2);" aria-label="Client Testimonials">
   <div class="wrap">
     <div class="section-head center" appReveal>
-      <div class="eyebrow" style="margin:0 auto 18px; justify-content:center;">Testimonials</div>
-      <h2>Voices of Success: Real Stories from Our Digital Ecosystem</h2>
+      <div class="eyebrow testi-eyebrow">
+        <span>Testimonials</span>
+      </div>
+      <h2>Voices of Success:<br>Real Stories from Our Digital Ecosystem</h2>
       <p class="testi-intro">The true measure of our success lies in the achievements of our clients. We are proud to share their experiences and the tangible results they've gained by partnering with Infynex Solution. These testimonials highlight how our integrated approach to building <strong>Your Complete Digital Ecosystem</strong> has helped businesses achieve their digital goals, strengthen their online presence, and overcome market challenges.</p>
     </div>
 
-    <!-- Single Active Testimonial Carousel -->
+    <!-- 3-Card Carousel Stage Container -->
     <div
-      class="testi-carousel-wrapper"
+      class="testi-stage-container"
       appReveal
       (mouseenter)="pauseAutoScroll()"
       (mouseleave)="resumeAutoScroll()"
@@ -22,61 +24,84 @@
       aria-roledescription="carousel"
       aria-label="Client Testimonials Carousel"
     >
-      <!-- Desktop Navigation Button Prev -->
+      <!-- Circular Prev Arrow Button (Green) -->
       <button
         type="button"
-        class="testi-nav-btn desktop-only"
+        class="testi-arrow-btn prev-btn"
         (click)="previousTestimonial()"
         aria-label="Previous testimonial"
       >
-        <app-icon name="nav-prev" />
+        <svg viewBox="0 0 24 24" class="arrow-svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
       </button>
 
-      <!-- Carousel Stage with Animated Slide -->
-      <div class="testi-carousel-stage" aria-live="polite">
-        @for (t of testimonials; track t.id; let idx = $index) {
-          @if (idx === currentIndex()) {
-            <div
-              class="testi-slide"
-              [class.slide-next]="direction() === 'next'"
-              [class.slide-prev]="direction() === 'prev'"
-              role="group"
-              aria-roledescription="slide"
-              [attr.aria-label]="'Testimonial ' + (idx + 1) + ' of ' + testimonials.length"
-            >
-              <app-testimonial-card [testimonial]="t" />
-            </div>
-          }
-        }
+      <!-- The 3 Cards Showcase Row -->
+      <div class="testi-cards-row">
+        <!-- Left / Previous Card (Clickable to rotate) -->
+        <div
+          class="testi-card-col side-col left-col"
+          (click)="previousTestimonial()"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'Switch to testimonial from ' + prevItem().name"
+        >
+          <app-testimonial-card [testimonial]="prevItem()" [isCenter]="false" />
+        </div>
+
+        <!-- Center / Active Card (Taller, Highlighted & Elevated) -->
+        <div
+          class="testi-card-col center-col"
+          role="group"
+          aria-roledescription="slide"
+          [attr.aria-label]="'Testimonial ' + (currentIndex() + 1) + ' of ' + testimonials.length"
+        >
+          <app-testimonial-card [testimonial]="currentItem()" [isCenter]="true" />
+        </div>
+
+        <!-- Right / Next Card (Clickable to rotate) -->
+        <div
+          class="testi-card-col side-col right-col"
+          (click)="nextTestimonial()"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'Switch to testimonial from ' + nextItem().name"
+        >
+          <app-testimonial-card [testimonial]="nextItem()" [isCenter]="false" />
+        </div>
       </div>
 
-      <!-- Desktop Navigation Button Next -->
+      <!-- Circular Next Arrow Button (Green) -->
       <button
         type="button"
-        class="testi-nav-btn desktop-only"
+        class="testi-arrow-btn next-btn"
         (click)="nextTestimonial()"
         aria-label="Next testimonial"
       >
-        <app-icon name="nav-next" />
+        <svg viewBox="0 0 24 24" class="arrow-svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
       </button>
     </div>
 
-    <!-- Controls Bar (Pagination Dots + Mobile Nav Buttons) -->
-    <div class="testi-controls-bar" appReveal>
+    <!-- Pagination Dots & Mobile Navigation Controls -->
+    <div class="testi-bottom-controls" appReveal>
       <button
         type="button"
-        class="mobile-nav-btn"
+        class="testi-mobile-arrow-btn"
         (click)="previousTestimonial()"
         aria-label="Previous testimonial"
       >
-        <app-icon name="nav-prev" />
+        <svg viewBox="0 0 24 24" class="arrow-svg-sm" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
       </button>
 
-      <div class="testi-dots" role="tablist" aria-label="Testimonial slides">
+      <div class="testi-dots-list" role="tablist" aria-label="Testimonial indicators">
         @for (t of testimonials; track t.id; let idx = $index) {
           <button
             type="button"
-            class="testi-dot"
+            class="testi-dot-item"
             [class.active]="idx === currentIndex()"
             (click)="goTo(idx)"
             [attr.aria-label]="'Go to testimonial ' + (idx + 1)"
@@ -88,11 +113,13 @@
 
       <button
         type="button"
-        class="mobile-nav-btn"
+        class="testi-mobile-arrow-btn"
         (click)="nextTestimonial()"
         aria-label="Next testimonial"
       >
-        <app-icon name="nav-next" />
+        <svg viewBox="0 0 24 24" class="arrow-svg-sm" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
       </button>
     </div>
   </div>

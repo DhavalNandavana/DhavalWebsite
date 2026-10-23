@@ -34,14 +34,16 @@ export class AnimationService {
     });
   }
 
-  revealElements(elements: HTMLElement[], stagger: number = 0.15): void {
+  revealElements(elements: HTMLElement[], stagger: number = 0.15, delay: number = 0): void {
+    if (!elements || elements.length === 0) return;
     this.ngZone.runOutsideAngular(() => {
       gsap.fromTo(elements,
-        { opacity: 0, y: 40 },
+        { opacity: 0, y: 35 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          duration: 0.85,
+          delay,
           stagger,
           ease: 'power3.out',
           scrollTrigger: {

@@ -4,7 +4,7 @@
       <div class="eyebrow" style="margin: 0 auto 18px; justify-content: center">Why Infynex</div>
       <h2>Why Choose Us</h2>
     </div>
-    <div class="why-grid" appReveal>
+    <div class="why-grid" appReveal selector=".why-item" [stagger]="0.08">
       @for (item of items; track item.id) {
         <div class="why-item">
           <div class="s-icon">

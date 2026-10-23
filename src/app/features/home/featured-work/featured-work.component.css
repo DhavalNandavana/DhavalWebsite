@@ -63,6 +63,9 @@
   width: clamp(6px, 0.7vw, 10px);
   height: clamp(6px, 0.7vw, 10px);
   border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   background: rgba(255,255,255,0.4);
   transition: background 0.3s ease, transform 0.3s ease;
 }
@@ -107,108 +110,3 @@
 .feature-num{font-family:var(--mono); color:var(--muted-2); font-size:clamp(11.5px, 0.85vw, 15px); margin-bottom:clamp(10px, 1vw, 18px);}
 .feature-info h3{font-size:clamp(24px,3vw,40px); margin-bottom:clamp(12px, 1.2vw, 20px);}
 .feature-info p{color:var(--muted); margin-bottom:clamp(16px, 1.6vw, 28px); max-width:clamp(400px, 45vw, 650px); font-size:clamp(13.5px, 1.05vw, 17px); line-height: 1.7;}
-
-/* Lightbox Modal */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(4, 3, 8, 0.98);
-  backdrop-filter: blur(12px);
-  z-index: 999999; /* Guarantee above all headers and floating widgets */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: fadeIn 0.3s ease forwards;
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.modal-content {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-image-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(40px, 6vw, 100px); /* Generous safe zone */
-}
-.modal-main-img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: clamp(8px, 1vw, 16px);
-  box-shadow: 0 30px 80px rgba(0,0,0,0.8);
-  animation: zoomIn 0.4s var(--ease) forwards;
-}
-@keyframes zoomIn {
-  from { transform: scale(0.95); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.modal-close, .modal-nav {
-  position: absolute;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border-radius: 50%;
-  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease);
-  z-index: 1000000;
-  backdrop-filter: blur(8px);
-}
-.modal-close:hover, .modal-nav:hover {
-  background: rgba(13,204,250,0.2);
-  border-color: var(--cyan);
-  color: var(--cyan);
-  transform: scale(1.1);
-}
-.modal-close {
-  top: clamp(20px, 3vw, 40px);
-  right: clamp(20px, 3vw, 40px);
-  width: clamp(44px, 4vw, 64px);
-  height: clamp(44px, 4vw, 64px);
-}
-.modal-close svg { width: clamp(24px, 2vw, 32px); height: clamp(24px, 2vw, 32px); }
-
-.modal-nav {
-  top: 50%;
-  transform: translateY(-50%);
-  width: clamp(44px, 4vw, 64px);
-  height: clamp(44px, 4vw, 64px);
-}
-.modal-nav:hover {
-  transform: translateY(-50%) scale(1.1);
-}
-.modal-nav.prev { left: clamp(16px, 2.5vw, 40px); }
-.modal-nav.next { right: clamp(16px, 2.5vw, 40px); }
-.modal-nav svg { width: clamp(24px, 2vw, 34px); height: clamp(24px, 2vw, 34px); }
-
-.modal-counter {
-  position: absolute;
-  bottom: clamp(20px, 2.5vw, 40px);
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--mono);
-  font-size: clamp(13px, 1.1vw, 17px);
-  color: #fff;
-  letter-spacing: 0.1em;
-  background: rgba(6, 5, 12, 0.6);
-  padding: 8px 16px;
-  border-radius: 100px;
-  border: 1px solid var(--line-2);
-}

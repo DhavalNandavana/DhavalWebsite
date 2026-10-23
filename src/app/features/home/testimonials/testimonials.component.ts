@@ -1,13 +1,12 @@
 import { Component, signal, computed, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { TestimonialCardComponent } from '../../../shared/components/testimonial-card/testimonial-card.component';
-import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { TESTIMONIALS_DATA } from '../../../core/constants/testimonial.data';
 
 @Component({
   selector: 'app-testimonials',
   standalone: true,
-  imports: [RevealDirective, TestimonialCardComponent, IconComponent],
+  imports: [RevealDirective, TestimonialCardComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './testimonials.component.html',
   styleUrl: './testimonials.component.css'
@@ -16,21 +15,43 @@ export class TestimonialsComponent implements OnInit, OnDestroy {
   readonly testimonials = TESTIMONIALS_DATA;
   readonly currentIndex = signal(0);
   readonly direction = signal<'next' | 'prev'>('next');
-  readonly currentTestimonial = computed(() => this.testimonials[this.currentIndex()]);
+
+  readonly prevIndex = computed(() => (this.currentIndex() - 1 + this.testimonials.length) % this.testimonials.length);
+  readonly nextIndex = computed(() => (this.currentIndex() + 1) % this.testimonials.length);
+
+  readonly prevItem = computed(() => this.testimonials[this.prevIndex()]);
+  readonly currentItem = computed(() => this.testimonials[this.currentIndex()]);
+  readonly nextItem = computed(() => this.testimonials[this.nextIndex()]);
 
   private autoScrollInterval: ReturnType<typeof setInterval> | null = null;
   private resumeTimeout: ReturnType<typeof setTimeout> | null = null;
-  private readonly autoScrollDelay = 4500;
+  private readonly autoScrollDelay = 5000;
+  private isVisible = true;
+  private observer?: IntersectionObserver;
 
   private touchStartX = 0;
   private touchStartY = 0;
 
   ngOnInit(): void {
     this.startAutoScroll();
+    this.initVisibilityObserver();
   }
 
   ngOnDestroy(): void {
     this.stopAutoScroll();
+    this.observer?.disconnect();
+  }
+
+  private initVisibilityObserver(): void {
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
+    const el = document.getElementById('testimonials');
+    if (!el) return;
+
+    this.observer = new IntersectionObserver(([entry]) => {
+      this.isVisible = entry.isIntersecting;
+    }, { threshold: 0.1 });
+
+    this.observer.observe(el);
   }
 
   nextTestimonial(): void {
@@ -58,8 +79,10 @@ export class TestimonialsComponent implements OnInit, OnDestroy {
   startAutoScroll(): void {
     this.stopAutoScroll();
     this.autoScrollInterval = setInterval(() => {
-      this.direction.set('next');
-      this.currentIndex.update(i => (i + 1) % this.testimonials.length);
+      if (this.isVisible) {
+        this.direction.set('next');
+        this.currentIndex.update(i => (i + 1) % this.testimonials.length);
+      }
     }, this.autoScrollDelay);
   }
 
@@ -91,7 +114,7 @@ export class TestimonialsComponent implements OnInit, OnDestroy {
     }
     this.resumeTimeout = setTimeout(() => {
       this.startAutoScroll();
-    }, 2500);
+    }, 3000);
   }
 
   onTouchStart(event: TouchEvent): void {

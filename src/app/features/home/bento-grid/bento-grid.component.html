@@ -6,7 +6,7 @@
       <p>From identity design to market expansion, engineered with artistic obsession and technical rigor.</p>
     </div>
 
-    <div class="bento" appReveal>
+    <div class="bento" appReveal selector=".bento-item" [stagger]="0.08">
       @for (item of items; track item.id) {
         <div
           class="bento-item glass"

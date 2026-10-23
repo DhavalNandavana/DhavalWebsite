@@ -19,7 +19,7 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     id: 3,
     name: 'Ashok Nandavana',
     role: 'Client',
-    quote: 'The branding and packaging design services from Infynex were exceptional. They understood our vision and brought it to life with creativity and precision.',
+    quote: 'Partnering with Infynex transformed our digital strategy. Their integrated approach across web development, packaging design, and SEO delivered remarkable growth and elevated our brand presence.',
     rating: 5
   }
 ];
