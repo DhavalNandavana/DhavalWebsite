@@ -97,11 +97,14 @@ html.lenis, html.lenis body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
-body{
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+body {
   background:var(--ink);
   color:var(--text);
   font-family:var(--body);
-  overflow-x:hidden;
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
@@ -136,7 +139,10 @@ button{font-family:inherit; cursor:pointer; border:none; background:none; color:
   }
 }
 
-.wrap{max-width:clamp(320px, 90vw, 1600px); margin:0 auto; padding:0 clamp(18px, 3vw, 48px);}
+.wrap{width:100%; max-width:clamp(320px, 90vw, 1600px); margin:0 auto; padding:0 clamp(16px, 3vw, 48px);}
+@media (max-width: 480px) {
+  .wrap { padding: 0 14px; }
+}
 .eyebrow{
   font-family:var(--mono); text-transform:uppercase; letter-spacing:.18em; font-size:clamp(11px, 0.8vw, 14px);
   color:var(--cyan); display:inline-flex; align-items:center; gap:10px; margin-bottom:clamp(14px, 1.4vw, 22px);

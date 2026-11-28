@@ -134,6 +134,9 @@
 }
 
 @media (max-width: 760px) {
+  .timeline::before {
+    left: 30px;
+  }
   .t-item {
     grid-template-columns: 60px 1fr;
     gap: 16px;
