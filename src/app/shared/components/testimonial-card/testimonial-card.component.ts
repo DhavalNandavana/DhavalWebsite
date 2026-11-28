@@ -21,8 +21,8 @@ import { Testimonial } from '../../../core/models/testimonial.model';
         </div>
       </div>
 
-      <!-- Green Card Body with Scoop and Bottom Notch -->
-      <div class="card-green-body">
+      <!-- Blue Card Body with Scoop and Bottom Notch -->
+      <div class="card-blue-body">
         <!-- Top-left Quote Mark -->
         <div class="quote-mark quote-top" aria-hidden="true">&ldquo;</div>
 

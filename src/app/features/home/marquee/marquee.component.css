@@ -1,52 +1,78 @@
 .marquee-wrap {
   position: relative;
   overflow: hidden;
-  padding: clamp(16px, 1.8vw, 28px) 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: rgba(6, 5, 12, 0.4);
-  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  padding: clamp(22px, 2.4vw, 36px) 0;
+  background: rgba(6, 5, 12, 0.65);
+  perspective: 1000px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
+
+.marquee-glow-top,
+.marquee-glow-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(13, 204, 250, 0.4), transparent);
+  pointer-events: none;
+}
+
+.marquee-glow-top { top: 0; }
+.marquee-glow-bottom { bottom: 0; }
+
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 35s linear infinite;
+  animation: marqueeScroll 40s linear infinite;
   will-change: transform;
+  transform: rotateX(4deg);
 }
+
 .marquee-wrap:hover .marquee-track {
   animation-play-state: paused;
 }
+
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: clamp(32px, 4vw, 70px);
-  padding-right: clamp(32px, 4vw, 70px);
+  gap: clamp(20px, 2.5vw, 40px);
+  padding-right: clamp(20px, 2.5vw, 40px);
 }
+
 .marquee-item {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(16px, 1.6vw, 30px);
+  font-size: clamp(15px, 1.4vw, 24px);
   color: var(--muted);
   white-space: nowrap;
   letter-spacing: 0.04em;
   display: inline-flex;
   align-items: center;
-  gap: clamp(12px, 1.2vw, 24px);
-  transition: color 0.3s var(--ease), text-shadow 0.3s var(--ease);
+  gap: clamp(10px, 1.2vw, 18px);
+  padding: clamp(10px, 1vw, 16px) clamp(18px, 1.8vw, 30px);
+  border-radius: var(--radius-full);
+  transition: all 0.35s var(--ease);
 }
+
 .marquee-item:hover {
-  color: var(--cyan);
-  text-shadow: 0 0 16px rgba(13, 204, 250, 0.4);
+  color: #ffffff;
+  border-color: rgba(13, 204, 250, 0.5);
+  background: rgba(13, 204, 250, 0.12);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 30px -8px rgba(13, 204, 250, 0.35);
 }
+
 .marquee-item .dot {
   color: var(--cyan);
-  opacity: 0.6;
+  font-size: 14px;
 }
+
 @keyframes marqueeScroll {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
+  0% { transform: rotateX(4deg) translate3d(0, 0, 0); }
+  100% { transform: rotateX(4deg) translate3d(-50%, 0, 0); }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;

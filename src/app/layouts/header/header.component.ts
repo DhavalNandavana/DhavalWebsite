@@ -8,7 +8,7 @@ import { MagneticDirective } from '../../shared/directives/magnetic.directive';
   imports: [MagneticDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
+  styleUrl: './header.component.css',
 })
 export class HeaderComponent implements OnInit {
   private scrollService = inject(ScrollService);
@@ -18,11 +18,11 @@ export class HeaderComponent implements OnInit {
 
   ngOnInit(): void {
     this.scrollService.init();
-    setTimeout(() => this.setupObserver(), 100);
+    setTimeout(() => this.setupObserver(), 120);
   }
 
   toggleMenu(): void {
-    this.menuOpen.update(v => !v);
+    this.menuOpen.update((v) => !v);
   }
 
   closeMenu(): void {
@@ -37,13 +37,16 @@ export class HeaderComponent implements OnInit {
 
   private setupObserver(): void {
     const sections = document.querySelectorAll('section[id]');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          this.activeSection.set(entry.target.id);
-        }
-      });
-    }, { rootMargin: '-40% 0px -60% 0px' });
-    sections.forEach(s => observer.observe(s));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            this.activeSection.set(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    sections.forEach((s) => observer.observe(s));
   }
 }

@@ -1,16 +1,24 @@
-<section class="section" id="services" style="background: var(--ink-2)">
+<section class="section services-section" id="services">
+  <!-- 3D Decorative Ambient Glows -->
+  <div class="services-orb orb-c" aria-hidden="true"></div>
+  <div class="services-orb orb-d" aria-hidden="true"></div>
+
   <div class="wrap">
     <div class="section-head center" appReveal>
-      <div class="eyebrow" style="margin: 0 auto 18px; justify-content: center">What We Do</div>
-      <h2>Our Integrated Services:<br>Powering Your Online Success</h2>
+      <div class="eyebrow" style="margin: 0 auto 18px; justify-content: center">
+        <span class="service-dot"></span>
+        What We Do
+      </div>
+      <h2>Our Integrated Services:<br>Powering Your <span class="gtext">Online Success</span></h2>
       <p>
         At Infynex Solution, we offer a holistic suite of services designed to create and nurture
-        Your Complete Digital Ecosystem. Each service is meticulously crafted to integrate
+        <strong>Your Complete Digital Ecosystem</strong>. Each service is meticulously crafted to integrate
         seamlessly, ensuring maximum impact and consistent brand messaging across all touchpoints.
         From initial concept to ongoing optimization, we are committed to delivering excellence.
       </p>
     </div>
-    <div class="services-grid" appReveal selector="app-service-card" [stagger]="0.08">
+
+    <div class="services-grid" appReveal selector="app-service-card" animType="3d-cards" [stagger]="0.08">
       @for (service of services; track service.id; let i = $index) {
         <app-service-card [service]="service" [index]="i" />
       }

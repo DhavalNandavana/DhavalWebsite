@@ -10,7 +10,8 @@ import {
   HostListener,
   ChangeDetectionStrategy,
   ElementRef,
-  inject
+  inject,
+  NgZone
 } from '@angular/core';
 import { PortfolioItem } from '../../../core/models/portfolio.model';
 
@@ -366,6 +367,7 @@ import { PortfolioItem } from '../../../core/models/portfolio.model';
                 [alt]="displayTitle() + ' showcase image ' + (currentIndex() + 1)"
                 class="lightbox-img"
                 draggable="false"
+                decoding="async"
               />
             }
           </div>
@@ -417,6 +419,7 @@ import { PortfolioItem } from '../../../core/models/portfolio.model';
   `
 })
 export class PortfolioModalComponent implements OnDestroy {
+  private ngZone = inject(NgZone);
   readonly item = input<PortfolioItem | null>(null);
   readonly images = input<string[] | null>(null);
   readonly title = input<string>('');
@@ -701,16 +704,19 @@ export class PortfolioModalComponent implements OnDestroy {
     this.stopAutoplay();
     if (this.imagesList().length <= 1) return;
 
-    this.autoplayTimer = setInterval(() => {
-      // Automatically advance slide smoothly
-      if (!this.isDragging()) {
-        const list = this.imagesList();
-        if (list.length > 1) {
-          this.slideDirection.set('forward');
-          this.currentIndex.update(i => (i + 1) % list.length);
+    this.ngZone.runOutsideAngular(() => {
+      this.autoplayTimer = setInterval(() => {
+        if (!this.isDragging() && typeof document !== 'undefined' && !document.hidden) {
+          const list = this.imagesList();
+          if (list.length > 1) {
+            this.ngZone.run(() => {
+              this.slideDirection.set('forward');
+              this.currentIndex.update(i => (i + 1) % list.length);
+            });
+          }
         }
-      }
-    }, 3200);
+      }, 3200);
+    });
   }
 
   private stopAutoplay(): void {

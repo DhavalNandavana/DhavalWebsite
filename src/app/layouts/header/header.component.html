@@ -1,25 +1,68 @@
+<!-- Mobile Menu Overlay -->
 <div class="menu-overlay" [class.open]="menuOpen()" (click)="closeMenu()"></div>
 
 <header id="site-header" [class.scrolled]="isScrolled()">
+  <div class="header-glow" aria-hidden="true"></div>
   <div class="wrap nav-row">
-    <a (click)="navigate('home')" class="brand" style="cursor:pointer;">
-      <img src="assets/White.png" alt="Infynex Solutions Logo" class="brand-logo" />
+    <!-- Brand Logo with 3D Hover Tilt -->
+    <a (click)="navigate('home')" class="brand" style="cursor:pointer;" aria-label="Infynex Solutions Home">
+      <div class="brand-logo-frame">
+        <img src="assets/White.png" alt="Infynex Solutions Logo" class="brand-logo" />
+        <span class="brand-badge-dot" aria-hidden="true"></span>
+      </div>
     </a>
-    <nav class="main-menu" [class.open]="menuOpen()">
-      <button class="mobile-close-btn" (click)="toggleMenu()" aria-label="Close Menu">
+
+    <!-- Desktop Nav Links with 3D Hover & Active Glow -->
+    <nav class="main-menu" [class.open]="menuOpen()" aria-label="Main Navigation">
+      <div class="mobile-menu-header">
+        <img src="assets/White.png" alt="Infynex" class="mobile-menu-logo" />
+        <button class="mobile-close-btn" (click)="toggleMenu()" aria-label="Close Menu">
+          <span>✕</span>
+        </button>
+      </div>
+
+      <a href="#home" [class.active]="activeSection() === 'home'" (click)="$event.preventDefault(); navigate('home')">
+        <span class="nav-label">Home</span>
+      </a>
+      <a href="#about" [class.active]="activeSection() === 'about'" (click)="$event.preventDefault(); navigate('about')">
+        <span class="nav-label">About</span>
+      </a>
+      <a href="#services" [class.active]="activeSection() === 'services'" (click)="$event.preventDefault(); navigate('services')">
+        <span class="nav-label">Services</span>
+      </a>
+      <a href="#portfolio" [class.active]="activeSection() === 'portfolio'" (click)="$event.preventDefault(); navigate('portfolio')">
+        <span class="nav-label">Portfolio</span>
+      </a>
+      <a href="#testimonials" [class.active]="activeSection() === 'testimonials'" (click)="$event.preventDefault(); navigate('testimonials')">
+        <span class="nav-label">Testimonials</span>
+      </a>
+      <a href="#blog" [class.active]="activeSection() === 'blog'" (click)="$event.preventDefault(); navigate('blog')">
+        <span class="nav-label">Blog</span>
+      </a>
+      <a href="#contact" class="mobile-only-link" [class.active]="activeSection() === 'contact'" (click)="$event.preventDefault(); navigate('contact')">
+        <span class="nav-label">Contact</span>
+      </a>
+    </nav>
+
+    <!-- Header Actions (CTA + Mobile Hamburger) -->
+    <div class="nav-cta">
+      <a
+        href="#contact"
+        (click)="$event.preventDefault(); navigate('contact')"
+        class="btn btn-primary btn-sm btn-header"
+        appMagnetic
+        style="cursor:pointer;"
+        aria-label="Contact Us"
+      >
+        <span>Get in Touch</span>
+        <span class="cta-dot"></span>
+      </a>
+
+      <button id="menu-toggle" aria-label="Toggle navigation menu" [class.open]="menuOpen()" (click)="toggleMenu()">
+        <span></span>
+        <span></span>
         <span></span>
       </button>
-      <a href="#home" [class.active]="activeSection() === 'home'" (click)="$event.preventDefault(); navigate('home')">Home</a>
-      <a href="#about" [class.active]="activeSection() === 'about'" (click)="$event.preventDefault(); navigate('about')">About</a>
-      <a href="#services" [class.active]="activeSection() === 'services'" (click)="$event.preventDefault(); navigate('services')">Services</a>
-      <a href="#portfolio" [class.active]="activeSection() === 'portfolio'" (click)="$event.preventDefault(); navigate('portfolio')">Portfolio</a>
-      <a href="#testimonials" [class.active]="activeSection() === 'testimonials'" (click)="$event.preventDefault(); navigate('testimonials')">Testimonials</a>
-      <a href="#blog" [class.active]="activeSection() === 'blog'" (click)="$event.preventDefault(); navigate('blog')">Blog</a>
-      <a href="#contact" class="mobile-only-link" [class.active]="activeSection() === 'contact'" (click)="$event.preventDefault(); navigate('contact')">Contact</a>
-    </nav>
-    <div class="nav-cta">
-      <a href="#contact" (click)="$event.preventDefault(); navigate('contact')" class="btn btn-primary" appMagnetic style="cursor:pointer;" aria-label="Contact Us">Contact</a>
-      <button id="menu-toggle" aria-label="Menu" [class.open]="menuOpen()" (click)="toggleMenu()"><span></span></button>
     </div>
   </div>
 </header>

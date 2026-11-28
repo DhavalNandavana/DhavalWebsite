@@ -1,12 +1,25 @@
-<section class="section" id="why">
+<section class="section why-section" id="why">
+  <!-- 3D Ambient Orbs -->
+  <div class="why-orb orb-w1" aria-hidden="true"></div>
+  <div class="why-orb orb-w2" aria-hidden="true"></div>
+
   <div class="wrap">
     <div class="section-head center" appReveal>
-      <div class="eyebrow" style="margin: 0 auto 18px; justify-content: center">Why Infynex</div>
-      <h2>Why Choose Us</h2>
+      <div class="eyebrow" style="margin: 0 auto 18px; justify-content: center">
+        <span class="why-dot"></span>
+        Why Infynex
+      </div>
+      <h2>Why Choose <span class="gtext">Our Digital Ecosystem</span></h2>
+      <p style="max-width: clamp(480px, 60vw, 860px); margin: 0 auto; color: var(--muted); margin-top: 12px;">
+        We combine creative obsession with engineering precision to deliver compounding business value.
+      </p>
     </div>
-    <div class="why-grid" appReveal selector=".why-item" [stagger]="0.08">
+
+    <!-- 3D Grid Cards with Depth Tilt & Specular Shine -->
+    <div class="why-grid" appReveal selector=".why-card" animType="3d-cards" [stagger]="0.08">
       @for (item of items; track item.id) {
-        <div class="why-item">
+        <div class="why-card glass">
+          <div class="why-specular" aria-hidden="true"></div>
           <div class="s-icon">
             <app-icon [name]="item.icon" />
           </div>

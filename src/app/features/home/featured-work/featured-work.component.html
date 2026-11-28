@@ -1,14 +1,25 @@
-<section class="section" style="background:var(--ink-2);">
+<section class="section featured-work-section" style="background:var(--ink-2);" id="work">
+  <!-- 3D Decorative Ambient Glow -->
+  <div class="feat-orb orb-feat-1" aria-hidden="true"></div>
+  <div class="feat-orb orb-feat-2" aria-hidden="true"></div>
+
   <div class="wrap">
     <div class="section-head" appReveal>
-      <div class="eyebrow">Featured Work</div>
-      <h2>Spotlight Projects</h2>
+      <div class="eyebrow">
+        <span class="feat-dot"></span>
+        Featured Work
+      </div>
+      <h2>Spotlight <span class="gtext">Projects</span></h2>
+      <p style="color:var(--muted); max-width:680px; margin-top:10px;">
+        A deep dive into our most ambitious visual transformations, packaging systems, and digital architectures.
+      </p>
     </div>
+
     <div class="feature-strip">
       @for (feature of features; track feature.id; let fIndex = $index) {
-        <div class="feature-row" appReveal>
-          <!-- Left side: Auto-sliding Image Gallery -->
-          <div class="feature-visual" 
+        <div class="feature-row" appReveal [class.even-row]="fIndex % 2 === 1">
+          <!-- 3D Visual Gallery Frame -->
+          <div class="feature-visual glass" 
                (mouseenter)="onGalleryHover(fIndex, true)" 
                (mouseleave)="onGalleryHover(fIndex, false)"
                (touchstart)="onTouchStart($event)"
@@ -19,7 +30,7 @@
               <div class="gallery-slider">
                 @for (img of feature.images; track img; let i = $index) {
                   <div class="gallery-slide" [class.active]="i === getActiveIndex(fIndex)">
-                    <img [src]="img" [alt]="feature.title + ' Image ' + (i + 1)" loading="lazy" />
+                    <img [src]="img" [alt]="feature.title + ' Image ' + (i + 1)" loading="lazy" decoding="async" />
                   </div>
                 }
               </div>
@@ -34,19 +45,24 @@
                 <app-icon name="zoom" class="zoom-icon" />
               </div>
             } @else {
-              <!-- Fallback to original gradient layer -->
               <div class="layer" [style.background]="feature.gradient"></div>
             }
           </div>
 
-          <!-- Right side: Project Content -->
+          <!-- Project Content with 3D Depth & Number Extrude -->
           <div class="feature-info">
-            <div class="feature-num">{{ feature.num }}</div>
+            <div class="feature-num-extrude">{{ feature.num }}</div>
             <h3>{{ feature.title }}</h3>
             <p>{{ feature.description }}</p>
-            <div class="feature-actions" style="margin-top:clamp(30px, 3.6vw, 48px); display:flex; gap:clamp(12px, 1.2vw, 20px); flex-wrap:wrap;">
-              <a href="#portfolio" (click)="scrollTo('portfolio', $event)" class="btn btn-primary" appMagnetic>View Project</a>
-              <a href="#services" (click)="scrollTo('services', $event)" class="btn btn-ghost" appMagnetic>Explore More Projects</a>
+            <div class="feature-actions" style="margin-top:clamp(26px, 3.2vw, 44px); display:flex; gap:clamp(12px, 1.2vw, 20px); flex-wrap:wrap;">
+              <a href="#portfolio" (click)="scrollTo('portfolio', $event)" class="btn btn-primary" appMagnetic>
+                <span>View Full Showcase</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#contact" (click)="scrollTo('contact', $event)" class="btn btn-ghost" appMagnetic>Inquire About This</a>
             </div>
           </div>
         </div>

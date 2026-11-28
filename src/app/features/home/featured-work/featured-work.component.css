@@ -1,48 +1,135 @@
-.feature-strip{display:flex; flex-direction:column; gap:clamp(50px, 7vw, 120px);}
-.feature-row{display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px, 5vw, 80px); align-items:center;}
-.feature-row:nth-child(even){direction:rtl;}
-.feature-row:nth-child(even) > *{direction:ltr;}
-@media (max-width:900px){.feature-row{grid-template-columns:1fr; direction:ltr !important;}}
-.feature-visual{position:relative; transition:transform .5s var(--ease); cursor:pointer; display:flex; align-items:center; justify-content:center;}
-.feature-visual:hover{transform:scale(1.02);}
+.featured-work-section {
+  position: relative;
+  overflow: hidden;
+  perspective: var(--perspective);
+}
 
-/* Auto-Sliding Image Gallery */
+.feat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  display: inline-block;
+}
+
+.feat-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(35px);
+  transform: translateZ(0);
+  pointer-events: none;
+  opacity: 0.18;
+}
+
+.orb-feat-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #4a2fd4 0%, transparent 70%);
+  top: 20%;
+  right: -250px;
+}
+
+.orb-feat-2 {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #0dccfa 0%, transparent 70%);
+  bottom: 20%;
+  left: -200px;
+}
+
+.feature-strip {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(60px, 8vw, 130px);
+  margin-top: clamp(30px, 3.5vw, 50px);
+}
+
+.feature-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(30px, 5vw, 80px);
+  align-items: center;
+}
+
+.feature-row.even-row {
+  grid-template-columns: 0.85fr 1.15fr;
+}
+
+.feature-row.even-row .feature-visual {
+  order: 2;
+}
+
+.feature-row.even-row .feature-info {
+  order: 1;
+}
+
+@media (max-width: 900px) {
+  .feature-row,
+  .feature-row.even-row {
+    grid-template-columns: 1fr;
+  }
+  .feature-row.even-row .feature-visual {
+    order: 1;
+  }
+  .feature-row.even-row .feature-info {
+    order: 2;
+  }
+}
+
+/* 3D Visual Gallery Container */
+.feature-visual {
+  position: relative;
+  border-radius: clamp(20px, 2.5vw, 36px);
+  overflow: hidden;
+  box-shadow: 0 25px 60px -18px rgba(0, 0, 0, 0.7);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s ease, border-color 0.4s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.feature-visual:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(13, 204, 250, 0.4);
+  box-shadow: 0 35px 80px -20px rgba(13, 204, 250, 0.22);
+}
+
 .gallery-slider {
   display: grid;
   width: 100%;
-  justify-items: center; /* Centers portrait images horizontally */
+  justify-items: center;
 }
+
 .gallery-slide {
   grid-area: 1 / 1;
   opacity: 0;
   transition: opacity 0.6s ease, transform 0.6s ease;
-  transform: scale(1.02);
+  transform: scale(1.03);
   display: flex;
   align-items: center;
   justify-content: center;
   position: absolute;
   inset: 0;
 }
+
 .gallery-slide.active {
   opacity: 1;
   transform: scale(1);
   z-index: 1;
-  position: relative; /* Forces container to adapt to the active image height */
+  position: relative;
 }
+
 .gallery-slide img {
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: 75vh;
   object-fit: contain;
-  border-radius: clamp(16px, 1.8vw, 30px);
-  border: 1px solid var(--line);
-  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
-  transition: box-shadow .5s ease, border-color .5s ease;
-}
-.feature-visual:hover .gallery-slide img {
-  box-shadow: 0 24px 60px -18px rgba(13,204,250,.18);
-  border-color: rgba(13,204,250,.3);
+  border-radius: inherit;
+  display: block;
 }
 
 /* Indicators */
@@ -54,24 +141,28 @@
   display: flex;
   gap: 8px;
   z-index: 5;
-  background: rgba(6, 5, 12, 0.5);
-  padding: 6px 12px;
+  background: rgba(6, 5, 12, 0.65);
+  padding: 6px 14px;
   border-radius: 100px;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-2);
 }
+
 .g-dot {
-  width: clamp(6px, 0.7vw, 10px);
-  height: clamp(6px, 0.7vw, 10px);
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   border: none;
   padding: 0;
   cursor: pointer;
-  background: rgba(255,255,255,0.4);
+  background: rgba(255, 255, 255, 0.35);
   transition: background 0.3s ease, transform 0.3s ease;
 }
+
 .g-dot.active {
   background: var(--cyan);
-  transform: scale(1.3);
+  transform: scale(1.35);
+  box-shadow: 0 0 10px var(--cyan);
 }
 
 /* Hover Overlay for Gallery */
@@ -83,30 +174,56 @@
   align-items: center;
   justify-content: center;
   opacity: 0;
+  background: rgba(6, 5, 12, 0.3);
+  backdrop-filter: blur(4px);
   transition: opacity 0.35s ease;
-  pointer-events: none; /* Let hover hit the container */
+  pointer-events: none;
 }
+
 .feature-visual:hover .gallery-overlay {
   opacity: 1;
 }
+
 .zoom-icon {
-  width: clamp(40px, 4vw, 64px);
-  height: clamp(40px, 4vw, 64px);
-  stroke: var(--cyan);
-  background: rgba(6, 5, 12, 0.8);
+  width: 56px;
+  height: 56px;
+  color: var(--cyan);
+  background: rgba(6, 5, 12, 0.85);
+  border: 1px solid rgba(13, 204, 250, 0.3);
   border-radius: 50%;
-  padding: clamp(12px, 1.2vw, 20px);
+  padding: 14px;
   backdrop-filter: blur(8px);
   transform: scale(0.8);
-  transition: transform 0.4s var(--ease), stroke 0.3s ease, background 0.3s ease;
-  border: 1px solid rgba(13, 204, 250, 0.2);
-}
-.feature-visual:hover .zoom-icon {
-  transform: scale(1);
-  stroke: #fff;
-  background: var(--cyan);
+  transition: transform 0.35s var(--ease);
 }
 
-.feature-num{font-family:var(--mono); color:var(--muted-2); font-size:clamp(11.5px, 0.85vw, 15px); margin-bottom:clamp(10px, 1vw, 18px);}
-.feature-info h3{font-size:clamp(24px,3vw,40px); margin-bottom:clamp(12px, 1.2vw, 20px);}
-.feature-info p{color:var(--muted); margin-bottom:clamp(16px, 1.6vw, 28px); max-width:clamp(400px, 45vw, 650px); font-size:clamp(13.5px, 1.05vw, 17px); line-height: 1.7;}
+.feature-visual:hover .zoom-icon {
+  transform: scale(1);
+}
+
+/* 3D Extruded Number */
+.feature-num-extrude {
+  font-family: var(--mono);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, rgba(13, 204, 250, 0.8) 0%, rgba(74, 47, 212, 0.3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: clamp(12px, 1.4vw, 20px);
+  text-shadow: 0 4px 14px rgba(13, 204, 250, 0.2);
+}
+
+.feature-info h3 {
+  font-size: clamp(26px, 3vw, 42px);
+  margin-bottom: clamp(12px, 1.4vw, 20px);
+  line-height: 1.2;
+}
+
+.feature-info p {
+  color: var(--muted);
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.7;
+  max-width: 620px;
+}

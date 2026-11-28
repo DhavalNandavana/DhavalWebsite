@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, signal, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal, OnInit, OnDestroy, inject, NgZone } from '@angular/core';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { MagneticDirective } from '../../../shared/directives/magnetic.directive';
 import { FEATURED_WORK_DATA } from '../../../core/constants/featured-work.data';
@@ -16,6 +16,7 @@ import { PortfolioModalComponent } from '../../../shared/components/portfolio-mo
 })
 export class FeaturedWorkComponent implements OnInit, OnDestroy {
   private scrollService = inject(ScrollService);
+  private ngZone = inject(NgZone);
   readonly features = FEATURED_WORK_DATA;
   
   // Independent slider state per project
@@ -56,11 +57,13 @@ export class FeaturedWorkComponent implements OnInit, OnDestroy {
   }
 
   startSlider() {
-    this.sliderInterval = setInterval(() => {
-      if (!this.isModalOpen() && this.isVisible) {
-        this.nextSlide();
-      }
-    }, 4000);
+    this.ngZone.runOutsideAngular(() => {
+      this.sliderInterval = setInterval(() => {
+        if (!this.isModalOpen() && this.isVisible && typeof document !== 'undefined' && !document.hidden) {
+          this.ngZone.run(() => this.nextSlide());
+        }
+      }, 4000);
+    });
   }
 
   stopSlider() {

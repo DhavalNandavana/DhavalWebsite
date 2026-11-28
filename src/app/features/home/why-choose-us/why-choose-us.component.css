@@ -1,51 +1,134 @@
+.why-section {
+  position: relative;
+  overflow: hidden;
+  perspective: var(--perspective);
+}
+
+.why-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  display: inline-block;
+}
+
+.why-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(35px);
+  transform: translateZ(0);
+  pointer-events: none;
+  opacity: 0.18;
+}
+
+.orb-w1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #0dccfa 0%, transparent 70%);
+  top: 10%;
+  right: -200px;
+}
+
+.orb-w2 {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #4a2fd4 0%, transparent 70%);
+  bottom: 10%;
+  left: -200px;
+}
+
 .why-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: clamp(16px, 1.8vw, 30px);
-  overflow: hidden;
+  gap: clamp(16px, 1.8vw, 28px);
+  position: relative;
+  z-index: 2;
+  perspective: var(--perspective);
 }
+
 @media (max-width: 900px) {
   .why-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (max-width: 560px) {
+
+@media (max-width: 580px) {
   .why-grid {
     grid-template-columns: 1fr;
   }
 }
-.why-item {
-  background: var(--ink-2);
-  padding: clamp(26px, 3vw, 54px) clamp(22px, 2.4vw, 42px);
-  transition: background 0.35s ease;
+
+.why-card {
+  padding: clamp(28px, 3vw, 48px) clamp(24px, 2.4vw, 38px);
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(18px, 2vw, 28px);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.45s ease;
+  transform-style: preserve-3d;
 }
-.why-item:hover {
-  background: var(--panel-2);
+
+.why-specular {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(13, 204, 250, 0.6), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
 }
-.why-item .s-icon {
-  width: clamp(42px, 3.6vw, 64px);
-  height: clamp(42px, 3.6vw, 64px);
-  border-radius: clamp(10px, 1vw, 18px);
+
+.why-card:hover .why-specular {
+  transform: translateX(100%);
+}
+
+.why-card:hover {
+  transform: translateY(-8px) translateZ(10px);
+  border-color: rgba(13, 204, 250, 0.4);
+  box-shadow: 0 24px 60px -16px rgba(13, 204, 250, 0.22);
+}
+
+.why-card .s-icon {
+  width: clamp(48px, 4vw, 68px);
+  height: clamp(48px, 4vw, 68px);
+  border-radius: clamp(14px, 1.2vw, 18px);
   background: var(--grad-soft);
   border: 1px solid var(--line-2);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: clamp(16px, 1.8vw, 28px);
+  margin-bottom: clamp(18px, 2vw, 28px);
+  transition: transform 0.4s var(--ease), border-color 0.35s ease;
 }
-.why-item .s-icon app-icon {
-  width: clamp(20px, 1.6vw, 30px);
-  height: clamp(20px, 1.6vw, 30px);
+
+.why-card:hover .s-icon {
+  transform: scale(1.12) rotateZ(4deg);
+  border-color: var(--cyan);
+  box-shadow: 0 8px 24px -6px rgba(13, 204, 250, 0.35);
+}
+
+.why-card .s-icon app-icon {
+  width: clamp(24px, 1.8vw, 32px);
+  height: clamp(24px, 1.8vw, 32px);
   color: var(--cyan);
 }
-.why-item h3 {
-  font-size: clamp(14.5px, 1.1vw, 20px);
-  margin-bottom: clamp(8px, 0.7vw, 14px);
+
+.why-card h3 {
+  font-size: clamp(16px, 1.25vw, 22px);
+  margin-bottom: clamp(8px, 0.8vw, 14px);
+  transition: color 0.3s ease;
 }
-.why-item p {
-  font-size: clamp(12px, 0.9vw, 16px);
+
+.why-card:hover h3 {
+  color: #ffffff;
+}
+
+.why-card p {
+  font-size: clamp(13px, 0.95vw, 15.5px);
   color: var(--muted);
+  line-height: 1.65;
 }

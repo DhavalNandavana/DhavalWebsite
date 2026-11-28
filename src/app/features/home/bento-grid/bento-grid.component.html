@@ -1,12 +1,19 @@
-<section class="section capabilities-section" style="background:var(--ink-2);">
+<section class="section capabilities-section" style="background:var(--ink-2);" id="capabilities">
+  <!-- 3D Decorative Floating Lighting -->
+  <div class="bento-orb bento-orb-1" aria-hidden="true"></div>
+  <div class="bento-orb bento-orb-2" aria-hidden="true"></div>
+
   <div class="wrap">
     <div class="section-head" appReveal>
-      <div class="eyebrow">Capabilities</div>
-      <h2>Everything Your Brand Needs</h2>
+      <div class="eyebrow">
+        <span class="bento-dot"></span>
+        Capabilities
+      </div>
+      <h2>Everything Your Brand Needs to <span class="gtext">Dominate Online</span></h2>
       <p>From identity design to market expansion, engineered with artistic obsession and technical rigor.</p>
     </div>
 
-    <div class="bento" appReveal selector=".bento-item" [stagger]="0.08">
+    <div class="bento" appReveal selector=".bento-item" animType="3d-cards" [stagger]="0.08">
       @for (item of items; track item.id) {
         <div
           class="bento-item glass"
@@ -24,23 +31,25 @@
               [alt]="item.imageAlt"
               class="bento-img"
               loading="lazy"
+              decoding="async"
             />
             <div class="bento-overlay"></div>
             <div class="bento-glow"></div>
+            <div class="bento-specular" aria-hidden="true"></div>
           </div>
 
           <!-- Top Meta Row -->
           <div class="bento-top">
             <span class="bento-badge">{{ item.badge }}</span>
             <div class="bento-action" title="View details">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>
               </svg>
             </div>
           </div>
 
-          <!-- Bottom Content Info -->
+          <!-- Bottom Content Info with 3D Depth -->
           <div class="bento-content">
             <h4>{{ item.title }}</h4>
             <p>{{ item.description }}</p>
@@ -55,12 +64,12 @@
     </div>
   </div>
 
-  <!-- Detail Preview Modal -->
+  <!-- Detail Preview Modal with 3D Zoom Entrance -->
   @if (activeModalItem(); as modalItem) {
     <div class="modal-bg open" (click)="onBackdrop($event)">
       <div class="modal glass capability-modal">
         <div class="capability-modal-hero">
-          <img [src]="modalItem.image" [alt]="modalItem.imageAlt" class="capability-modal-img" />
+          <img [src]="modalItem.image" [alt]="modalItem.imageAlt" class="capability-modal-img" loading="lazy" decoding="async" />
           <button class="modal-close" (click)="closeModal()" aria-label="Close modal">✕</button>
           <div class="capability-modal-badge">{{ modalItem.badge }}</div>
         </div>

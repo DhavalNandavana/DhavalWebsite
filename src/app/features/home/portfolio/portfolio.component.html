@@ -1,100 +1,175 @@
-<section class="section" id="portfolio" #portfolioSection>
+<section class="section portfolio-section" id="portfolio" aria-label="Selected Portfolio Projects">
+  <!-- 3D Ambient Lighting Orbs -->
+  <div class="port-orb port-orb-1" aria-hidden="true"></div>
+  <div class="port-orb port-orb-2" aria-hidden="true"></div>
+  <div class="port-orb port-orb-3" aria-hidden="true"></div>
+
   <div class="wrap">
+    <!-- Section Header -->
     <div class="section-head center" appReveal>
-      <div class="eyebrow" style="margin:0 auto 18px; justify-content:center;">Selected Work</div>
-      <h2>Ideas Brought to Life & Voices of Success</h2>
-      <p style="max-width: clamp(480px, 60vw, 860px); margin: 0 auto;">Explore our curated collection of impactful projects. See firsthand how Infynex Solution transforms challenges into success stories, building robust digital ecosystems for our clients.</p>
+      <div class="eyebrow" style="margin: 0 auto 18px; justify-content: center">
+        <span class="port-dot"></span>
+        Portfolio Showcase
+      </div>
+      <h2>Selected Works & <span class="gtext">Brand Transformations</span></h2>
+      <p class="port-intro">
+        Every brand has a distinctive voice. Explore our complete portfolio of identity systems, packaging designs, high-converting digital storefronts, and multi-channel marketing campaigns that drive real commercial growth.
+      </p>
     </div>
-    <div class="filter-row" appReveal style="justify-content:center;">
-      @for (cat of categories; track cat) {
-        <button class="filter-btn" [class.active]="activeFilter() === cat" (click)="setFilter(cat)">{{ cat === 'all' ? 'All' : cat }}</button>
-      }
-    </div>
 
-    <!-- ═══ Overlapping Card Showcase ═══ -->
-    <div class="showcase-container" appReveal
-         (mouseenter)="onShowcaseHover(true)"
-         (mouseleave)="onShowcaseHover(false)"
-         (touchstart)="onTouchStart($event)"
-         (touchmove)="onTouchMove($event)"
-         (touchend)="onTouchEnd($event)">
-
-      <!-- Navigation Arrows -->
-      <button class="showcase-nav showcase-nav--prev" (click)="prev()" aria-label="Previous project">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-      </button>
-
-      <div class="showcase-viewport">
-        <div class="showcase-track">
-          @for (item of filteredItems(); track $index; let i = $index) {
-            <div class="showcase-card"
-                 [class.is-active]="i === activeIndex()"
-                 [style.transform]="cardStyles()[i].transform"
-                 [style.opacity]="cardStyles()[i].opacity"
-                 [style.z-index]="cardStyles()[i].zIndex"
-                 [style.filter]="cardStyles()[i].filter"
-                 [style.pointer-events]="cardStyles()[i].pointerEvents"
-                 (click)="onCardClick(i)">
-
-              <div class="card-visual">
-                @if (getCardImage(item)) {
-                  <img [src]="getCardImage(item)" [alt]="item.title" class="card-img" loading="lazy" />
-                } @else {
-                  <div class="card-gradient" [style.background]="item.gradient"></div>
-                }
-                <div class="card-shine"></div>
-              </div>
-
-              <div class="card-info">
-                <span class="card-category">{{ item.category }}</span>
-                <h3 class="card-title">{{ item.title }}</h3>
-                @if (i === activeIndex()) {
-                  <p class="card-desc">{{ item.description }}</p>
-                  <div class="card-tags">
-                    @for (tag of item.tags; track tag) {
-                      <span class="card-tag">{{ tag }}</span>
-                    }
-                  </div>
-                }
-              </div>
-
-              <!-- Active card glow -->
-              @if (i === activeIndex()) {
-                <div class="card-glow"></div>
-              }
-            </div>
-          }
-        </div>
+    <!-- Category Filter Bar with Counter -->
+    <div class="filter-bar-wrapper" appReveal>
+      <div class="filter-row" role="tablist" aria-label="Portfolio Categories">
+        @for (cat of categories; track cat) {
+          <button
+            type="button"
+            class="filter-btn"
+            [class.active]="activeFilter() === cat"
+            (click)="setFilter(cat)"
+            role="tab"
+            [attr.aria-selected]="activeFilter() === cat"
+          >
+            <span>{{ cat === 'all' ? 'All Projects' : cat }}</span>
+            @if (activeFilter() === cat) {
+              <span class="filter-active-glow" aria-hidden="true"></span>
+            }
+          </button>
+        }
       </div>
 
-      <button class="showcase-nav showcase-nav--next" (click)="next()" aria-label="Next project">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"/>
-        </svg>
-      </button>
+      <div class="filter-counter">
+        <span class="counter-num">{{ filteredItems().length }}</span>
+        <span class="counter-label">Projects Displayed</span>
+      </div>
     </div>
 
-    <!-- Dot Indicators -->
-    <div class="showcase-dots" appReveal>
-      @for (item of filteredItems(); track $index; let i = $index) {
-        <button class="dot" [class.active]="i === activeIndex()" (click)="goTo(i)" [attr.aria-label]="'Go to project ' + (i + 1)"></button>
+    <!-- ═══ Vertical Scroll-Based Project Showcase ═══ -->
+    <div class="project-showcase-list">
+      @for (item of filteredItems(); track item.id; let i = $index) {
+        <article
+          class="project-showcase-row"
+          [class.row-reversed]="i % 2 === 1"
+          appReveal
+        >
+          <!-- 3D Large Visual Presentation -->
+          <div
+            class="project-visual-card glass"
+            (click)="openModal(item)"
+            role="button"
+            tabindex="0"
+            (keydown.enter)="openModal(item)"
+            [attr.aria-label]="'Explore ' + item.title + ' project gallery'"
+          >
+            <div class="visual-aspect-wrapper">
+              @if (getCardImage(item); as imgUrl) {
+                <img
+                  [src]="imgUrl"
+                  [alt]="item.title + ' visual showcase preview'"
+                  class="project-img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              } @else {
+                <div class="project-gradient-box" [style.background]="item.gradient"></div>
+              }
+
+              <!-- Specular 3D Reflection Sweep -->
+              <div class="visual-specular-sweep" aria-hidden="true"></div>
+
+              <!-- Top Left: Project Number Indicator -->
+              <div class="project-num-tag">
+                <span class="tag-hash">#</span>{{ padIndex(i) }}
+              </div>
+
+              <!-- Bottom Right: Gallery Slides Count Indicator -->
+              @if (getImageCount(item) > 1) {
+                <div class="slides-count-pill">
+                  <app-icon name="zoom" class="pill-icon" />
+                  <span>{{ getImageCount(item) }} Showcase Slides</span>
+                </div>
+              }
+
+              <!-- Hover Glass Zoom Icon Overlay -->
+              <div class="visual-zoom-overlay">
+                <div class="zoom-circle">
+                  <app-icon name="zoom" class="zoom-icon-svg" />
+                  <span class="zoom-text">View Gallery</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Information & Details Column -->
+          <div class="project-details-card">
+            <!-- Meta Tagline -->
+            <div class="project-meta-strip">
+              <span class="project-category-badge">{{ item.category }}</span>
+              <span class="meta-separator">•</span>
+              <span class="project-client-name">Client: {{ item.client }}</span>
+            </div>
+
+            <!-- Big Bold Title -->
+            <h3 class="project-title">{{ item.title }}</h3>
+
+            <!-- Detailed Description -->
+            <p class="project-description">{{ item.description }}</p>
+
+            <!-- Technologies / Services Pills -->
+            <div class="project-tags-wrap">
+              <span class="tags-heading">Delivered Capabilities:</span>
+              <div class="tags-list">
+                @for (tag of item.tags; track tag) {
+                  <span class="project-tag-pill">{{ tag }}</span>
+                }
+              </div>
+            </div>
+
+            <!-- Actions Row -->
+            <div class="project-actions-row">
+              <button
+                type="button"
+                class="btn btn-primary btn-project-cta"
+                (click)="openModal(item)"
+                appMagnetic
+                [attr.aria-label]="'View full project gallery for ' + item.title"
+              >
+                <span>View Full Project</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+
+              <a
+                href="#contact"
+                (click)="scrollToContact($event)"
+                class="btn btn-ghost btn-project-inquire"
+                appMagnetic
+              >
+                <span>Start Similar Project</span>
+              </a>
+            </div>
+          </div>
+        </article>
       }
     </div>
 
-    <!-- Counter -->
-    <div class="showcase-counter" appReveal>
-      <span class="counter-current">{{ activeIndex() + 1 }}</span>
-      <span class="counter-divider">/</span>
-      <span class="counter-total">{{ filteredItems().length }}</span>
-    </div>
-
-    <div class="portfolio-actions center" appReveal style="margin-top:clamp(40px, 5vw, 70px); display:flex; justify-content:center; gap:clamp(12px, 1.2vw, 20px); flex-wrap:wrap;">
-      <a href="#portfolio" class="btn btn-primary" appMagnetic>View Our Portfolio</a>
-      <a href="#blog" class="btn btn-ghost" appMagnetic>Read Our Case Studies</a>
+    <!-- Bottom Showcase Callout -->
+    <div class="showcase-bottom-cta center glass" appReveal>
+      <h3>Ready to elevate your brand with <span class="gtext">world-class execution</span>?</h3>
+      <p>Whether you need a bespoke packaging suite, brand identity, or enterprise website, our team is ready.</p>
+      <div class="cta-actions" style="margin-top: clamp(20px, 2.5vw, 32px); display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <a href="#contact" (click)="scrollToContact($event)" class="btn btn-primary" appMagnetic>
+          <span>Get Your Free Proposal</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- Interactive Lightbox Modal -->
 <app-portfolio-modal [item]="selectedItem()" (close)="closeModal()" />

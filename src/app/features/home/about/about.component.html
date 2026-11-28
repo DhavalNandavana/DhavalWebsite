@@ -1,34 +1,59 @@
-<section class="section" id="about" aria-label="About Infynex Solution">
+<section class="section about-section" id="about" aria-label="About Infynex Solution">
+  <!-- 3D Decorative Floating Shapes -->
+  <div class="about-orb orb-a" aria-hidden="true"></div>
+  <div class="about-orb orb-b" aria-hidden="true"></div>
+
   <div class="wrap">
     <div class="section-head center" appReveal>
-      <div class="eyebrow" style="margin:0 auto 18px; justify-content:center;">About Infynex Solution</div>
-      <h2>More Than Just an Agency.<br>We Are Your Growth Partners.</h2>
-      <p class="about-intro">In today’s competitive market, piecing together multiple agencies for design, development, and marketing is exhausting and inefficient. That is why Infynex Solution was born. Based in Ahmedabad, we provide a unified approach to digital growth—we are architects of Your Complete Digital Ecosystem.</p>
-      <p class="about-intro about-secondary">Founded with a passion for innovation and a commitment to excellence, and backed by over 4+ years of proven graphic design and digital expertise, we empower businesses to achieve unparalleled online growth. Whether you are launching a startup and need complete branding, or an established business looking to dominate search engines with advanced SEO, our expert team delivers.</p>
+      <div class="eyebrow" style="margin: 0 auto 18px; justify-content: center">
+        <span class="about-dot"></span>
+        About Infynex Solution
+      </div>
+      <h2>More Than Just an Agency.<br>We Are Your <span class="gtext">Growth Partners</span>.</h2>
+      <p class="about-intro">
+        In today’s competitive market, piecing together multiple agencies for design, development, and marketing is exhausting and inefficient. That is why Infynex Solution was born. Based in Ahmedabad, we provide a unified approach to digital growth—we are architects of <strong>Your Complete Digital Ecosystem</strong>.
+      </p>
+      <p class="about-intro about-secondary">
+        Founded with a passion for innovation and a commitment to excellence, and backed by over 4+ years of proven graphic design and digital expertise, we empower businesses to achieve unparalleled online growth. Whether you are launching a startup and need complete branding, or an established business looking to dominate search engines with advanced SEO, our expert team delivers.
+      </p>
     </div>
+
     <div class="about-grid">
-      <div class="about-visual" appReveal>
-        <img
-          src="/assets/Infynex%20Branding-05.jpg"
-          alt="Infynex Solutions creative branding showcase"
-          class="about-img"
-          loading="lazy"
-        />
-        <div class="tag">
-          <b>4+ Years</b>
-          <p>Crafting digital ecosystems for brands across Ahmedabad and beyond</p>
+      <!-- 3D Visual Card -->
+      <div class="about-visual-card glass" appReveal #aboutVisual>
+        <div class="about-visual-inner">
+          <img
+            src="/assets/Infynex%20Branding-05.jpg"
+            alt="Infynex Solutions creative branding showcase"
+            class="about-img"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="visual-glass-overlay"></div>
+          
+          <!-- 3D Floating Experience Badge -->
+          <div class="floating-badge-3d">
+            <div class="badge-num">4+</div>
+            <div class="badge-info">
+              <b>Years of Mastery</b>
+              <p>Crafting digital ecosystems across Ahmedabad & worldwide</p>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- Right Content with 3D Glass Cards -->
       <div class="about-content" appReveal>
         <div class="mission-vision">
-          <div class="mv-block">
+          <div class="mv-block glass">
             <div class="mv-icon">
               <app-icon name="mission" />
             </div>
             <h3>Our Mission</h3>
             <p>To be the leading digital partner for businesses seeking comprehensive, innovative, and results-driven digital solutions.</p>
           </div>
-          <div class="mv-block">
+
+          <div class="mv-block glass">
             <div class="mv-icon">
               <app-icon name="vision" />
             </div>
@@ -37,19 +62,48 @@
           </div>
         </div>
 
+        <!-- 3D Checklist Highlights -->
         <ul class="highlights">
-          <li><span class="check"><app-icon name="check" style="color: #04030a;" /></span>Creative Team</li>
-          <li><span class="check"><app-icon name="check" style="color: #04030a;" /></span>Modern Design Solutions</li>
-          <li><span class="check"><app-icon name="check" style="color: #04030a;" /></span>Branding Experts</li>
-          <li><span class="check"><app-icon name="check" style="color: #04030a;" /></span>Marketing Specialists</li>
-          <li><span class="check"><app-icon name="check" style="color: #04030a;" /></span>SEO Growth Strategies</li>
-          <li><span class="check"><app-icon name="check" style="color: #04030a;" /></span>Digital Transformation</li>
+          <li>
+            <span class="check"><app-icon name="check" style="color: #04030a;" /></span>
+            <span>Creative Team</span>
+          </li>
+          <li>
+            <span class="check"><app-icon name="check" style="color: #04030a;" /></span>
+            <span>Modern Design Solutions</span>
+          </li>
+          <li>
+            <span class="check"><app-icon name="check" style="color: #04030a;" /></span>
+            <span>Branding Experts</span>
+          </li>
+          <li>
+            <span class="check"><app-icon name="check" style="color: #04030a;" /></span>
+            <span>Marketing Specialists</span>
+          </li>
+          <li>
+            <span class="check"><app-icon name="check" style="color: #04030a;" /></span>
+            <span>SEO Growth Strategies</span>
+          </li>
+          <li>
+            <span class="check"><app-icon name="check" style="color: #04030a;" /></span>
+            <span>Digital Transformation</span>
+          </li>
         </ul>
+
+        <!-- 3D Animated KPI Counters -->
         <div class="counters">
-          <app-counter [target]="500" suffix="+" label="Projects Completed" />
-          <app-counter [target]="250" suffix="+" label="Happy Clients" />
-          <app-counter [target]="4" suffix="+" label="Years Experience" />
-          <app-counter [target]="98" suffix="%" label="Client Satisfaction" />
+          <div class="counter-card glass">
+            <app-counter [target]="500" suffix="+" label="Projects Completed" />
+          </div>
+          <div class="counter-card glass">
+            <app-counter [target]="250" suffix="+" label="Happy Clients" />
+          </div>
+          <div class="counter-card glass">
+            <app-counter [target]="4" suffix="+" label="Years Experience" />
+          </div>
+          <div class="counter-card glass">
+            <app-counter [target]="98" suffix="%" label="Client Satisfaction" />
+          </div>
         </div>
       </div>
     </div>

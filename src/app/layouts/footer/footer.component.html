@@ -1,8 +1,32 @@
 <footer aria-label="Infynex Solution footer" class="site-footer">
-  <div class="wrap">
+  <!-- Decorative 3D Ambient Orbs -->
+  <div class="footer-orb orb-1" aria-hidden="true"></div>
+  <div class="footer-orb orb-2" aria-hidden="true"></div>
+  <div class="footer-top-line" aria-hidden="true"></div>
+
+  <div class="footer-wrap">
+    <!-- Pre-Footer 3D Callout Card -->
+    <div class="pre-footer-card glass">
+      <div class="pre-footer-content">
+        <span class="pre-footer-eyebrow">READY TO SCALE?</span>
+        <h3>Let's Build Something <span class="gtext">Remarkable Together</span></h3>
+        <p>Partner with Infynex to create an unforgettable 3D brand identity and high-converting digital platform.</p>
+      </div>
+      <div class="pre-footer-action">
+        <a href="#contact" (click)="navigateTo('contact', $event)" class="btn btn-primary">
+          <span>Start Your Project</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Footer 4-Col Grid -->
     <div class="footer-grid">
       <!-- Column 1: Company Info -->
-      <div class="footer-col footer-about">
+      <div class="footer-col footer-about glass">
         <div class="footer-brand-header">
           <a
             href="#home"
@@ -36,47 +60,47 @@
       </div>
 
       <!-- Column 2: Quick Links -->
-      <nav class="footer-col footer-nav-col" aria-label="Quick links">
+      <nav class="footer-col footer-nav-col glass" aria-label="Quick links">
         <div class="foot-title">
           <span class="title-dot"></span>
           <span>Quick Links</span>
         </div>
         <ul class="foot-nav-list">
           <li>
-            <a href="#home" (click)="navigateTo('home', $event)"
-              ><span class="nav-arrow" aria-hidden="true">›</span><span>Home</span></a
-            >
+            <a href="#home" (click)="navigateTo('home', $event)">
+              <span class="nav-arrow" aria-hidden="true">›</span><span>Home</span>
+            </a>
           </li>
           <li>
-            <a href="#services" (click)="navigateTo('services', $event)"
-              ><span class="nav-arrow" aria-hidden="true">›</span><span>Services</span></a
-            >
+            <a href="#services" (click)="navigateTo('services', $event)">
+              <span class="nav-arrow" aria-hidden="true">›</span><span>Services</span>
+            </a>
           </li>
           <li>
-            <a href="#portfolio" (click)="navigateTo('portfolio', $event)"
-              ><span class="nav-arrow" aria-hidden="true">›</span><span>Portfolio</span></a
-            >
+            <a href="#portfolio" (click)="navigateTo('portfolio', $event)">
+              <span class="nav-arrow" aria-hidden="true">›</span><span>Portfolio</span>
+            </a>
           </li>
           <li>
-            <a href="#about" (click)="navigateTo('about', $event)"
-              ><span class="nav-arrow" aria-hidden="true">›</span><span>About Us</span></a
-            >
+            <a href="#about" (click)="navigateTo('about', $event)">
+              <span class="nav-arrow" aria-hidden="true">›</span><span>About Us</span>
+            </a>
           </li>
           <li>
-            <a href="#contact" (click)="navigateTo('contact', $event)"
-              ><span class="nav-arrow" aria-hidden="true">›</span><span>Contact Us</span></a
-            >
+            <a href="#contact" (click)="navigateTo('contact', $event)">
+              <span class="nav-arrow" aria-hidden="true">›</span><span>Contact Us</span>
+            </a>
           </li>
           <li>
-            <a href="#blog" (click)="navigateTo('blog', $event)"
-              ><span class="nav-arrow" aria-hidden="true">›</span><span>Blog</span></a
-            >
+            <a href="#blog" (click)="navigateTo('blog', $event)">
+              <span class="nav-arrow" aria-hidden="true">›</span><span>Blog</span>
+            </a>
           </li>
         </ul>
       </nav>
 
       <!-- Column 3: Contact Information -->
-      <address class="footer-col footer-contact-col">
+      <address class="footer-col footer-contact-col glass">
         <div class="foot-title">
           <span class="title-dot"></span>
           <span>Contact Info</span>
@@ -132,7 +156,7 @@
       </address>
 
       <!-- Column 4: Follow Us / Social -->
-      <div class="footer-col footer-social-col">
+      <div class="footer-col footer-social-col glass">
         <div class="foot-title">
           <span class="title-dot"></span>
           <span>Follow Us</span>
@@ -260,13 +284,14 @@
   </div>
 </footer>
 
+<!-- Policy Modals with 3D Entrance -->
 @if (activeModal()) {
   <div class="modal-bg open" (click)="onBackdropClick($event)">
     <div class="modal glass policy-modal">
       <button class="modal-close" (click)="closeModal()">✕</button>
       <div class="modal-body policy-content">
         @if (activeModal() === 'privacy') {
-          <h2>11. Privacy Policy</h2>
+          <h2>Privacy Policy</h2>
           <p><strong>Effective Date:</strong> July 5, 2026</p>
 
           <h3>1. Introduction</h3>
@@ -321,7 +346,7 @@
             hello&#64;infynexsolution.com.
           </p>
         } @else if (activeModal() === 'terms') {
-          <h2>12. Terms and Conditions</h2>
+          <h2>Terms and Conditions</h2>
           <p><strong>Effective Date:</strong> July 5, 2026</p>
 
           <h3>1. Acceptance of Terms</h3>

@@ -1,14 +1,22 @@
 <div class="marquee-wrap" aria-label="Clients and partners">
+  <div class="marquee-glow-top" aria-hidden="true"></div>
   <div class="marquee-track">
     <div class="marquee-group">
       @for (logo of logos; track 'a-' + $index) {
-        <span class="marquee-item"><span class="dot">•</span>{{ logo }}</span>
+        <span class="marquee-item glass">
+          <span class="dot">✦</span>
+          <span>{{ logo }}</span>
+        </span>
       }
     </div>
     <div class="marquee-group" aria-hidden="true">
       @for (logo of logos; track 'b-' + $index) {
-        <span class="marquee-item"><span class="dot">•</span>{{ logo }}</span>
+        <span class="marquee-item glass">
+          <span class="dot">✦</span>
+          <span>{{ logo }}</span>
+        </span>
       }
     </div>
   </div>
+  <div class="marquee-glow-bottom" aria-hidden="true"></div>
 </div>

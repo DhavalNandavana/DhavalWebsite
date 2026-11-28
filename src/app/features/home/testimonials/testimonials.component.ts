@@ -1,4 +1,4 @@
-import { Component, signal, computed, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal, computed, OnInit, OnDestroy, ChangeDetectionStrategy, inject, NgZone } from '@angular/core';
 import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { TestimonialCardComponent } from '../../../shared/components/testimonial-card/testimonial-card.component';
 import { TESTIMONIALS_DATA } from '../../../core/constants/testimonial.data';
@@ -12,6 +12,7 @@ import { TESTIMONIALS_DATA } from '../../../core/constants/testimonial.data';
   styleUrl: './testimonials.component.css'
 })
 export class TestimonialsComponent implements OnInit, OnDestroy {
+  private ngZone = inject(NgZone);
   readonly testimonials = TESTIMONIALS_DATA;
   readonly currentIndex = signal(0);
   readonly direction = signal<'next' | 'prev'>('next');
@@ -78,12 +79,16 @@ export class TestimonialsComponent implements OnInit, OnDestroy {
 
   startAutoScroll(): void {
     this.stopAutoScroll();
-    this.autoScrollInterval = setInterval(() => {
-      if (this.isVisible) {
-        this.direction.set('next');
-        this.currentIndex.update(i => (i + 1) % this.testimonials.length);
-      }
-    }, this.autoScrollDelay);
+    this.ngZone.runOutsideAngular(() => {
+      this.autoScrollInterval = setInterval(() => {
+        if (this.isVisible && typeof document !== 'undefined' && !document.hidden) {
+          this.ngZone.run(() => {
+            this.direction.set('next');
+            this.currentIndex.update(i => (i + 1) % this.testimonials.length);
+          });
+        }
+      }, this.autoScrollDelay);
+    });
   }
 
   stopAutoScroll(): void {
@@ -112,9 +117,11 @@ export class TestimonialsComponent implements OnInit, OnDestroy {
     if (this.resumeTimeout) {
       clearTimeout(this.resumeTimeout);
     }
-    this.resumeTimeout = setTimeout(() => {
-      this.startAutoScroll();
-    }, 3000);
+    this.ngZone.runOutsideAngular(() => {
+      this.resumeTimeout = setTimeout(() => {
+        this.startAutoScroll();
+      }, 3000);
+    });
   }
 
   onTouchStart(event: TouchEvent): void {

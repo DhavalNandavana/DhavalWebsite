@@ -41,7 +41,7 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       'assets/Pawdelle branding-07.jpg',
       'assets/Pawdelle branding-08.jpg',
       'assets/Pawdelle branding-09.jpg',
-      'assets/Pawdelle branding-10.jpg'
+      'assets/Pawdelle branding-10.png'
     ]
   },
   {

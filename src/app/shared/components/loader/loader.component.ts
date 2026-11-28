@@ -1,59 +1,63 @@
-import { Component, signal, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, signal, ChangeDetectionStrategy, inject, NgZone } from '@angular/core';
 
 @Component({
   selector: 'app-loader',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (!isRemoved()) {
-      <div
-        class="splash-screen"
-        [class.fade-out]="isFadingOut()"
-        role="status"
-        aria-live="polite"
-        aria-label="Loading Infynex Solutions"
-      >
-        <div class="splash-content">
-          <div class="logo-wrapper">
-            <div class="ambient-glow" aria-hidden="true"></div>
-            <img
-              src="assets/Loding Icon.png"
-              alt="Infynex Solutions Emblem"
-              class="splash-logo"
-            />
+    @if (!hidden()) {
+      <div class="loader-overlay" [class.fade-out]="fading()">
+        <div class="loader-container">
+          <!-- 3D Orbit Rings -->
+          <div class="loader-ring ring-1"></div>
+          <div class="loader-ring ring-2"></div>
+          <div class="loader-ring ring-3"></div>
+
+          <!-- Central Brand Logo -->
+          <div class="loader-emblem">
+            <img src="assets/White.png" alt="Infynex" class="loader-logo" />
           </div>
 
-          <div class="brand-name">
-            <span class="brand-infynex">Infynex</span>
-            <span class="brand-solutions">Solutions</span>
+          <!-- Loading Progress Bar -->
+          <div class="loader-progress-track">
+            <div class="loader-progress-bar"></div>
           </div>
+
+          <span class="loader-text">INITIALIZING 3D ECOSYSTEM...</span>
         </div>
       </div>
     }
   `,
-  styleUrl: './loader.component.css'
+  styleUrl: './loader.component.css',
 })
-export class LoaderComponent implements OnInit, OnDestroy {
-  protected readonly isFadingOut = signal(false);
-  protected readonly isRemoved = signal(false);
-
-  private fadeOutTimer: ReturnType<typeof setTimeout> | null = null;
-  private removeTimer: ReturnType<typeof setTimeout> | null = null;
+export class LoaderComponent implements OnInit {
+  private ngZone = inject(NgZone);
+  readonly fading = signal(false);
+  readonly hidden = signal(false);
 
   ngOnInit(): void {
-    // Initiate smooth exit transition at 1.4s
-    this.fadeOutTimer = setTimeout(() => {
-      this.isFadingOut.set(true);
-    }, 1400);
+    if (typeof window === 'undefined') {
+      this.hidden.set(true);
+      return;
+    }
 
-    // Cleanly remove the splash overlay from the DOM at 1.8s
-    this.removeTimer = setTimeout(() => {
-      this.isRemoved.set(true);
-    }, 1800);
-  }
+    const dismissLoader = () => {
+      this.ngZone.run(() => {
+        this.fading.set(true);
+        setTimeout(() => {
+          this.hidden.set(true);
+        }, 450);
+      });
+    };
 
-  ngOnDestroy(): void {
-    if (this.fadeOutTimer) clearTimeout(this.fadeOutTimer);
-    if (this.removeTimer) clearTimeout(this.removeTimer);
+    // Fast-path: Dismiss as soon as critical document and fonts are ready (max 350ms)
+    if ('fonts' in document) {
+      Promise.race([
+        document.fonts.ready,
+        new Promise((resolve) => setTimeout(resolve, 350))
+      ]).then(() => dismissLoader());
+    } else {
+      setTimeout(dismissLoader, 250);
+    }
   }
 }

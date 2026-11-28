@@ -6,6 +6,7 @@ import { LoaderComponent } from './shared/components/loader/loader.component';
 import { CursorGlowComponent } from './shared/components/cursor-glow/cursor-glow.component';
 import { WhatsAppFloatComponent } from './shared/components/whatsapp-float/whatsapp-float.component';
 import { AnimationService } from './core/services/animation.service';
+import { ScrollService } from './core/services/scroll.service';
 import { SeoService } from './core/services/seo.service';
 
 @Component({
@@ -35,9 +36,14 @@ import { SeoService } from './core/services/seo.service';
 })
 export class App implements OnInit, OnDestroy {
   private animationService = inject(AnimationService);
+  private scrollService = inject(ScrollService);
   private seoService = inject(SeoService);
 
   ngOnInit(): void {
+    // 1. Initialize Lenis ultra-smooth momentum scrolling
+    this.scrollService.init();
+
+    // 2. Initialize GSAP ScrollTrigger defaults
     this.animationService.initScrollTrigger();
     
     // Inject Graphic Design Agency JSON-LD Structured Data

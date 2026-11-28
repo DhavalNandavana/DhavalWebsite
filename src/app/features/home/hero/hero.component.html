@@ -1,72 +1,133 @@
 <section class="hero" id="home" #heroSection>
+  <!-- 3D WebGL Background Scene -->
   <div class="hero-bg">
     <div class="mesh mesh-1"></div>
     <div class="mesh mesh-2"></div>
     <div class="mesh mesh-3"></div>
+
+    <!-- Floating light orbs -->
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="orb orb-3" aria-hidden="true"></div>
+
     <div class="grid-overlay"></div>
-    <canvas #particlesCanvas class="particles-canvas"></canvas>
+    <div #threeContainer class="three-canvas-container" aria-hidden="true"></div>
   </div>
+
+  <!-- Depth parallax layers -->
+  <div class="parallax-layer parallax-layer--back" aria-hidden="true"></div>
+  <div class="parallax-layer parallax-layer--mid" aria-hidden="true"></div>
+
   <div class="wrap hero-row">
     <div class="hero-content">
-      <div class="eyebrow reveal">Your Complete Digital Ecosystem</div>
-      <h1 class="reveal">
-        Your Complete Digital<br>
-        Ecosystem: We Build Brands<br>
-        That <span class="gtext">Thrive Online</span>
+      <h1 class="reveal hero-h1">
+        <span class="h1-line h1-line--1">Your Complete Digital</span><br />
+        <span class="h1-line h1-line--2">Ecosystem: We Build Brands</span><br />
+        <span class="h1-line h1-line--3">That <span class="gtext">Thrive Online</span></span>
       </h1>
+
       <p class="lead reveal">
         Transforming businesses with cutting-edge IT solutions, high-impact branding, and
         data-driven marketing. From custom web development and innovative packaging design to SEO
         and social media marketing, we provide the integrated services you need to dominate your
         market.
       </p>
+
       <div class="hero-actions reveal">
-        <a href="#contact" (click)="scrollTo('contact', $event)" class="btn btn-primary" appMagnetic>Get Your Free Digital Audit</a>
-        <a href="#services" (click)="scrollTo('services', $event)" class="btn btn-ghost" appMagnetic>Explore Our Services</a>
+        <a
+          href="#contact"
+          (click)="scrollTo('contact', $event)"
+          class="btn btn-primary"
+          appMagnetic
+        >
+          <span>Get Your Free Digital Audit</span>
+          <svg
+            class="btn-arrow"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <a
+          href="#services"
+          (click)="scrollTo('services', $event)"
+          class="btn btn-ghost"
+          appMagnetic
+        >
+          <span>Explore Our Services</span>
+          <svg
+            class="btn-arrow"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
       </div>
-    </div>
-    <div class="hero-visual reveal">
-      <div class="center-orb"></div>
-      <div class="float-card glass fc-1">
-        <div class="fc-swatch">
-          <img
-            src="assets/Identity System.jpeg"
-            alt="Identity System showcase"
-            class="fc-img"
-            loading="lazy"
-          />
+
+      <!-- Floating 3D Stats Bar -->
+      <div class="hero-stats reveal">
+        <div class="stat-item">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Projects</span>
         </div>
-        <div class="fc-label">Branding</div>
-        <div class="fc-title">Identity System</div>
+        <span class="stat-divider"></span>
+        <div class="stat-item">
+          <span class="stat-number">250+</span>
+          <span class="stat-label">Clients</span>
+        </div>
+        <span class="stat-divider"></span>
+        <div class="stat-item">
+          <span class="stat-number">4+</span>
+          <span class="stat-label">Years</span>
+        </div>
       </div>
-      <div class="float-card glass fc-2">
-        <div class="fc-swatch">
-          <img
-            src="assets/Product Mockup.jpeg"
-            alt="Product Mockup showcase"
-            class="fc-img"
-            loading="lazy"
-          />
-        </div>
-        <div class="fc-label">Packaging</div>
-        <div class="fc-title">Product Mockup</div>
-      </div>
-      <div class="float-card glass fc-3">
-        <div class="fc-swatch">
-          <img
-            src="assets/Campaign Set.jpeg"
-            alt="Campaign Set showcase"
-            class="fc-img"
-            loading="lazy"
-          />
-        </div>
-        <div class="fc-label">Social</div>
-        <div class="fc-title">Campaign Set</div>
+
+      <!-- Feature Highlight Badges -->
+      <div class="hero-tags reveal">
+        <span class="tag-pill">3D Experiences</span>
+        <span class="tag-pill">Next-Gen Web</span>
+        <span class="tag-pill">Brand Identity</span>
+        <span class="tag-pill">Organic Growth</span>
       </div>
     </div>
   </div>
-  <div class="scroll-cue">
-    <span>Scroll</span>
-    <div class="line"></div>
-  </div>
+
+  <!-- Interactive 3D Scroll Indicator -->
+  <a
+    href="#about"
+    (click)="scrollTo('about', $event)"
+    class="scroll-indicator"
+    aria-label="Scroll down to About section"
+  >
+    <span class="scroll-mouse">
+      <span class="scroll-wheel"></span>
+    </span>
+    <span class="scroll-text">SCROLL</span>
+    <svg
+      class="scroll-chevron"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="7 10 12 15 17 10"></polyline>
+    </svg>
+  </a>
 </section>

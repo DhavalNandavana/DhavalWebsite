@@ -1,91 +1,161 @@
-:host{display:block;}
-
-.s-card{
-  padding:clamp(28px, 2.6vw, 48px) clamp(24px, 2.2vw, 40px);
-  position:relative;
-  overflow:hidden;
-  height:100%;
-  display:flex;
-  flex-direction:column;
-  transition:transform .45s var(--ease), border-color .45s ease, box-shadow .45s ease;
-  will-change:transform;
+:host {
+  display: block;
+  height: 100%;
 }
 
-/* Radial glow follow cursor */
-.s-card::before{
-  content:""; position:absolute; inset:0; opacity:0;
-  background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(13,204,250,.14), transparent 60%);
-  transition:opacity .4s ease;
+.s-card {
+  padding: clamp(28px, 2.6vw, 48px) clamp(24px, 2.2vw, 40px);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.45s ease;
+  will-change: transform;
+  transform-style: preserve-3d;
 }
-.s-card:hover::before{opacity:1;}
 
-/* Hover lift + glow */
-.s-card:hover{
-  transform:translateY(-10px);
-  border-color:rgba(13,204,250,.45);
+/* Radial dynamic glow following cursor */
+.s-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(13, 204, 250, 0.16), transparent 65%);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.s-card:hover::before {
+  opacity: 1;
+}
+
+/* Specular 3D Sweep Line */
+.specular-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.s-card:hover .specular-sweep {
+  transform: translateX(100%);
+}
+
+.s-card:hover {
+  border-color: rgba(13, 204, 250, 0.45);
   box-shadow:
-    0 24px 56px -16px rgba(13,204,250,.2),
-    0 0 0 1px rgba(13,204,250,.12) inset;
+    0 28px 60px -16px rgba(13, 204, 250, 0.22),
+    0 0 0 1px rgba(13, 204, 250, 0.2) inset;
 }
 
-/* Icon container */
-.s-icon{
-  width:clamp(48px, 3.8vw, 68px);
-  height:clamp(48px, 3.8vw, 68px);
-  border-radius:clamp(12px, 1.1vw, 18px);
-  background:var(--grad-soft);
-  border:1px solid var(--line-2);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-bottom:clamp(20px, 1.8vw, 30px);
-  transition:transform .4s var(--ease), border-color .4s ease, box-shadow .4s ease;
-  flex-shrink:0;
+/* 3D Extruded Card Number */
+.s-num {
+  position: absolute;
+  top: clamp(20px, 1.8vw, 32px);
+  right: clamp(22px, 2vw, 36px);
+  font-family: var(--mono);
+  font-size: clamp(12px, 0.9vw, 15px);
+  font-weight: 700;
+  color: var(--muted-2);
+  opacity: 0.65;
+  transition: all 0.35s var(--ease);
+  transform: translateZ(10px);
 }
 
-/* Icon hover scale + glow */
-.s-card:hover .s-icon{
-  transform:scale(1.1);
-  border-color:rgba(13,204,250,.4);
-  box-shadow:0 8px 24px -8px rgba(13,204,250,.3);
+.s-card:hover .s-num {
+  opacity: 1;
+  color: var(--cyan);
+  text-shadow: 0 0 12px var(--cyan);
+  transform: translateZ(20px) scale(1.15);
 }
 
-/* Icon element */
+/* 3D Floating Icon */
+.s-icon {
+  width: clamp(50px, 4vw, 70px);
+  height: clamp(50px, 4vw, 70px);
+  border-radius: clamp(14px, 1.2vw, 20px);
+  background: var(--grad-soft);
+  border: 1px solid var(--line-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(20px, 1.8vw, 30px);
+  transition: transform 0.45s var(--ease), border-color 0.4s ease, box-shadow 0.4s ease;
+  flex-shrink: 0;
+  transform: translateZ(15px);
+}
+
+.s-card:hover .s-icon {
+  transform: translateZ(30px) scale(1.12);
+  border-color: rgba(13, 204, 250, 0.5);
+  box-shadow: 0 10px 30px -6px rgba(13, 204, 250, 0.4);
+}
+
 .s-icon app-icon {
-  width: clamp(22px, 1.8vw, 32px);
-  height: clamp(22px, 1.8vw, 32px);
+  width: clamp(24px, 1.9vw, 34px);
+  height: clamp(24px, 1.9vw, 34px);
   color: var(--cyan);
 }
 
-/* Title */
-.s-card h3{
-  font-size:clamp(16px, 1.3vw, 23px);
-  margin-bottom:clamp(10px, 0.9vw, 16px);
-  line-height:1.25;
-  transition:color .3s ease;
-}
-.s-card:hover h3{color:var(--cyan);}
-
-/* Description */
-.s-card p{
-  font-size:clamp(13px, 0.95vw, 16px);
-  color:var(--muted);
-  line-height:1.65;
-  flex-grow:1;
+/* Title & Description with Depth */
+.s-card h3 {
+  font-size: clamp(17px, 1.35vw, 24px);
+  margin-bottom: clamp(10px, 0.9vw, 16px);
+  line-height: 1.25;
+  transition: color 0.3s ease, transform 0.35s var(--ease);
+  transform: translateZ(10px);
 }
 
-/* Card number */
-.s-num{
-  position:absolute;
-  top:clamp(20px, 1.8vw, 32px);
-  right:clamp(22px, 2vw, 36px);
-  font-family:var(--mono);
-  font-size:clamp(11px, 0.8vw, 14px);
-  color:var(--muted-2);
-  opacity:.6;
-  transition:opacity .3s ease, color .3s ease;
+.s-card:hover h3 {
+  color: #ffffff;
+  transform: translateZ(20px);
 }
-.s-card:hover .s-num{
-  opacity:1;
-  color:var(--cyan);
+
+.s-card p {
+  font-size: clamp(13px, 0.95vw, 16px);
+  color: var(--muted);
+  line-height: 1.65;
+  flex-grow: 1;
+  margin-bottom: clamp(16px, 1.6vw, 24px);
+  transform: translateZ(8px);
+}
+
+/* Card Footer with Explore Arrow */
+.s-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: clamp(11px, 0.82vw, 13px);
+  color: var(--cyan);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+  transition: opacity 0.3s ease, transform 0.35s var(--ease);
+  transform: translateZ(12px);
+}
+
+.explore-arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--ease);
+}
+
+.s-card:hover .s-card-footer {
+  opacity: 1;
+  transform: translateZ(22px);
+}
+
+.s-card:hover .explore-arrow {
+  transform: translateX(6px);
 }

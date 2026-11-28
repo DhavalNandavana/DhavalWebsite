@@ -1,128 +1,325 @@
-.contact-wrap{position:relative; border-radius:clamp(18px, 2.5vw, 40px); overflow:hidden; padding:clamp(32px, 5.5vw, 90px); background:var(--panel);}
-.contact-wrap::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 80% 20%, rgba(13,204,250,.18), transparent 50%), radial-gradient(circle at 10% 90%, rgba(53,28,172,.3), transparent 55%); z-index:0;}
-.contact-grid{position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px, 4vw, 64px); align-items:start;}
-@media (max-width:900px){.contact-grid{grid-template-columns:1fr; align-items:start;} .contact-wrap{padding:clamp(28px, 4vw, 48px) clamp(18px, 3vw, 32px);}}
-.contact-info h2{font-size:clamp(28px,3.6vw,50px); margin-bottom:clamp(14px, 1.5vw, 24px); line-height:1.12;}
-
-/* Intro paragraph */
-.contact-intro{
-  color:var(--muted);
-  margin-top:clamp(12px, 1.2vw, 22px);
-  font-size:clamp(14px, 1vw, 18px);
-  line-height:1.7;
-  max-width:clamp(480px, 60vw, 860px);
-  margin-left:auto;
-  margin-right:auto;
-}
-.contact-intro strong{
-  color:var(--cyan);
-
-  font-weight:600;
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  perspective: var(--perspective);
 }
 
-/* CTA buttons row */
-.contact-cta-row{
-  display:flex;
-  gap:clamp(12px, 1.2vw, 20px);
-  flex-wrap:wrap;
-  margin-bottom:clamp(28px, 3.2vw, 48px);
-}
-.btn-contact{
-  white-space:nowrap;
+.contact-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  display: inline-block;
 }
 
-/* Contact info list */
-.c-info-list{
-  display:flex;
-  flex-direction:column;
-  gap:0;
+.contact-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(35px);
+  transform: translateZ(0);
+  pointer-events: none;
+  opacity: 0.18;
 }
-.c-info-item{display:flex; gap:clamp(12px, 1.2vw, 20px); margin-bottom:clamp(16px, 1.8vw, 30px); align-items:center;}
-.c-info-icon{
-  width:clamp(38px, 3.2vw, 54px); height:clamp(38px, 3.2vw, 54px); border-radius:clamp(10px, 0.9vw, 16px);
-  background:rgba(255,255,255,.05); border:1px solid var(--line-2);
-  display:flex; align-items:center; justify-content:center; flex:none;
-  transition:border-color .3s ease, background .3s ease, transform .3s var(--ease);
-}
-.c-info-item:hover .c-info-icon{
-  border-color:var(--cyan);
-  background:rgba(13,204,250,.08);
-  transform:scale(1.08);
-}
-.c-info-icon svg{width:clamp(16px, 1.3vw, 22px); height:clamp(16px, 1.3vw, 22px); stroke:var(--cyan);}
-.c-info-item b{display:block; font-size:clamp(12.5px, 0.95vw, 16px); margin-bottom:3px;}
-.c-info-item span{font-size:clamp(12px, 0.9vw, 15.5px); color:var(--muted);}
 
-/* Form grid */
-.form-grid{position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px, 2.2vw, 34px);}
-.field{position:relative; grid-column:span 1;}
-.field.full{grid-column:span 2;}
-@media (max-width:560px){.field, .field.full{grid-column:span 2;}}
-.field input, .field select, .field textarea{
-  width:100%; height:clamp(48px, 4.2vw, 68px); padding:clamp(18px, 1.6vw, 26px) clamp(14px, 1.3vw, 22px) clamp(6px, 0.6vw, 10px); background:rgba(255,255,255,.03); border:1px solid var(--line-2); border-radius:clamp(10px, 1vw, 18px);
-  color:var(--text); font-family:var(--body); font-size:clamp(13px, 0.95vw, 16.5px); outline:none; transition:border-color .3s ease, background .3s ease, box-shadow .3s ease;
+.orb-c1 {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #0dccfa 0%, transparent 70%);
+  top: 15%;
+  left: -200px;
 }
-.field textarea{height:clamp(120px, 12vw, 200px); padding-top:clamp(20px, 1.8vw, 28px); resize:none;}
-.field label{
-  position:absolute; left:clamp(14px, 1.3vw, 22px); top:clamp(16px, 1.4vw, 24px); font-size:clamp(13px, 0.95vw, 16.5px); color:var(--muted-2); pointer-events:none; transition:.25s ease;
+
+.orb-c2 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #4a2fd4 0%, transparent 70%);
+  bottom: 10%;
+  right: -250px;
 }
-.field input:focus, .field select:focus, .field textarea:focus,
-.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible{
-  border-color:var(--cyan); background:rgba(13,204,250,.06); box-shadow:0 0 0 4px rgba(13,204,250,.12);
+
+.contact-intro {
+  color: var(--muted);
+  font-size: clamp(14px, 1vw, 18px);
+  line-height: 1.7;
+  max-width: clamp(480px, 60vw, 860px);
+  margin: 12px auto 0;
 }
-.field input:focus ~ label, .field input:not(:placeholder-shown) ~ label,
-.field textarea:focus ~ label, .field textarea:not(:placeholder-shown) ~ label,
-.field select ~ label{
-  top:clamp(6px, 0.5vw, 10px); font-size:clamp(9.5px, 0.7vw, 12px); letter-spacing:.06em; text-transform:uppercase; color:var(--cyan);
+
+.contact-intro strong {
+  color: var(--cyan);
+  font-weight: 600;
 }
-.field select{
-  appearance:none; color:var(--text);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 18px center;
-  padding-right: 40px;
-  color-scheme: dark;
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(24px, 3vw, 48px);
+  margin-top: clamp(36px, 4.5vw, 64px);
+  align-items: stretch;
 }
-.field select option{
-  background-color: #0b0814;
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Contact Info Column */
+.contact-info {
+  padding: clamp(28px, 3vw, 48px);
+  border-radius: clamp(20px, 2.2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contact-info-header h3 {
+  font-size: clamp(24px, 2.5vw, 36px);
+  margin-bottom: 8px;
+}
+
+.contact-info-header p {
+  color: var(--muted);
+  font-size: clamp(13px, 0.95vw, 15.5px);
+  line-height: 1.6;
+  margin-bottom: clamp(24px, 2.8vw, 40px);
+}
+
+.c-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.c-info-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  transition: all 0.3s var(--ease);
+}
+
+.c-info-item:hover {
+  background: rgba(13, 204, 250, 0.08);
+  border-color: rgba(13, 204, 250, 0.35);
+  transform: translateY(-2px);
+}
+
+.c-info-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--grad-soft);
+  border: 1px solid var(--line-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+
+.c-info-text {
+  flex: 1;
+}
+
+.c-info-text b {
+  display: block;
+  font-size: 13px;
   color: #ffffff;
 }
-.field input.error, .field textarea.error, .field select.error{border-color:#f5576c;}
-.field-error{position:absolute; bottom:-20px; left:6px; font-size:clamp(10px, 0.75vw, 13px); color:#f5576c; display:block;}
-.form-foot{position:relative; grid-column:span 2; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top:clamp(14px, 1.5vw, 26px);}
-.form-foot .btn{transition:transform .35s var(--ease), box-shadow .35s ease;}
-.form-foot .btn:disabled{opacity:.6; cursor:not-allowed; transform:none;}
-.form-success{
-  display:none;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:10px 22px;
-  border-radius:100px;
-  background:rgba(13,204,250,0.08);
-  border:1px solid rgba(13,204,250,0.3);
-  box-shadow:0 8px 24px -6px rgba(13,204,250,0.22);
-  color:var(--cyan);
-  font-size:clamp(13px, 0.95vw, 15px);
-  font-weight:600;
-  letter-spacing:0.01em;
-  margin-top:16px;
-  animation:popupFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+.c-info-text span {
+  font-size: 13px;
+  color: var(--muted);
 }
-.form-success.show{display:inline-flex;}
-.form-foot .field-error{
-  position:static;
-  margin-top:12px;
-  padding:8px 18px;
-  border-radius:100px;
-  background:rgba(245,87,108,0.08);
-  border:1px solid rgba(245,87,108,0.3);
-  color:#f5576c;
-  font-size:clamp(12px, 0.9vw, 14px);
-  font-weight:500;
-  text-align:center;
+
+.c-action {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cyan);
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: rgba(13, 204, 250, 0.1);
 }
-@keyframes popupFadeIn{
-  from{opacity:0; transform:translateY(8px) scale(0.96);}
-  to{opacity:1; transform:translateY(0) scale(1);}
+
+.contact-consult-pill {
+  margin-top: clamp(24px, 2.8vw, 40px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 100px;
+  background: rgba(13, 204, 250, 0.08);
+  border: 1px solid rgba(13, 204, 250, 0.25);
+  font-size: 12px;
+  color: var(--cyan);
+}
+
+.status-active-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+/* 3D Form Card */
+.form-card {
+  padding: clamp(28px, 3.2vw, 50px);
+  border-radius: clamp(20px, 2.2vw, 32px);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.form-specular {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(13, 204, 250, 0.6), transparent);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 1.8vw, 24px);
+}
+
+.field {
+  position: relative;
+  grid-column: span 1;
+}
+
+.field.full {
+  grid-column: span 2;
+}
+
+@media (max-width: 580px) {
+  .field, .field.full {
+    grid-column: span 2;
+  }
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  height: clamp(52px, 4.4vw, 64px);
+  padding: clamp(18px, 1.6vw, 22px) clamp(16px, 1.4vw, 20px) 6px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: clamp(13px, 0.95vw, 15.5px);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.field textarea {
+  height: clamp(120px, 12vw, 180px);
+  padding-top: clamp(20px, 1.8vw, 24px);
+  resize: none;
+}
+
+.field label {
+  position: absolute;
+  left: clamp(16px, 1.4vw, 20px);
+  top: clamp(16px, 1.4vw, 20px);
+  font-size: clamp(13px, 0.95vw, 15px);
+  color: var(--muted-2);
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--cyan);
+  background: rgba(13, 204, 250, 0.05);
+  box-shadow: 0 0 0 3px rgba(13, 204, 250, 0.15);
+  transform: translateY(-2px);
+}
+
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label,
+.field textarea:focus ~ label,
+.field textarea:not(:placeholder-shown) ~ label,
+.field select ~ label {
+  top: 6px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230DCCFA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  padding-right: 42px;
+  color-scheme: dark;
+}
+
+.field select option {
+  background-color: #0b0918;
+  color: #ffffff;
+}
+
+.field input.error,
+.field select.error,
+.field textarea.error {
+  border-color: var(--error);
+}
+
+.field-error {
+  position: absolute;
+  bottom: -18px;
+  left: 6px;
+  font-size: 11px;
+  color: var(--error);
+}
+
+/* Submit 3D Button */
+.form-foot {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.btn-submit-3d {
+  width: 100%;
+  padding: 16px 28px;
+  font-size: 15px;
+}
+
+.form-success {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 24px;
+  border-radius: 100px;
+  background: rgba(13, 204, 250, 0.12);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 16px;
+  animation: revealIn 0.4s var(--ease) forwards;
+}
+
+.form-success.show {
+  display: flex;
 }

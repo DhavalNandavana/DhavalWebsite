@@ -1,14 +1,33 @@
-<section class="section" id="process">
+<section class="section timeline-section" id="process">
+  <!-- 3D Ambient Orbs -->
+  <div class="tl-orb tl-orb-1" aria-hidden="true"></div>
+  <div class="tl-orb tl-orb-2" aria-hidden="true"></div>
+
   <div class="wrap">
     <div class="section-head center" appReveal>
-      <div class="eyebrow" style="margin:0 auto 18px; justify-content:center;">How We Work</div>
-      <h2>Our Creative Process</h2>
+      <div class="eyebrow" style="margin: 0 auto 18px; justify-content: center">
+        <span class="tl-dot-eyebrow"></span>
+        How We Work
+      </div>
+      <h2>Our 5-Step <span class="gtext">Creative Process</span></h2>
+      <p style="color: var(--muted); max-width: 700px; margin: 12px auto 0;">
+        From initial discovery to post-launch scaling, each milestone is executed with precision.
+      </p>
     </div>
-    <div class="timeline">
-      @for (step of steps; track step.id) {
-        <div class="t-item" appReveal>
-          <div class="t-dot">{{ step.num }}</div>
+
+    <!-- 3D Process Timeline -->
+    <div class="timeline" appReveal>
+      <div class="tl-glow-line" aria-hidden="true"></div>
+      @for (step of steps; track step.id; let i = $index) {
+        <div class="t-item" [class.is-even]="i % 2 === 1">
+          <div class="t-dot-outer">
+            <div class="t-dot">
+              <span>{{ step.num }}</span>
+            </div>
+            <div class="t-pulse" aria-hidden="true"></div>
+          </div>
           <div class="t-card glass">
+            <span class="t-step-tag">PHASE {{ step.num }}</span>
             <h4>{{ step.title }}</h4>
             <p>{{ step.description }}</p>
           </div>
